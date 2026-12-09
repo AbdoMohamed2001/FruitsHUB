@@ -7,8 +7,9 @@ class CartItemEntity extends Equatable {
 
   CartItemEntity({required this.productEntity, this.count = 0});
 
+  /// Line total, using the discounted price when the product is on sale.
   num calcTotalPrice() {
-    return productEntity.price * count;
+    return productEntity.effectivePrice * count;
   }
 
   num calcTotalWeight() {
@@ -24,6 +25,5 @@ class CartItemEntity extends Equatable {
   }
 
   @override
-  // TODO: implement props
-  List<Object?> get props => [productEntity];
+  List<Object?> get props => [productEntity.uniqueId];
 }

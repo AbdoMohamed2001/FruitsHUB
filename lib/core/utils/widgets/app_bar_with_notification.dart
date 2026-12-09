@@ -3,6 +3,7 @@ import 'package:fruits_app/core/utils/constants.dart';
 import 'package:fruits_app/core/utils/widgets/arrow_back_widget.dart';
 import 'package:fruits_app/core/utils/widgets/default_icon.dart';
 
+import '../app_theme.dart';
 import '../text_styles.dart';
 
 class CustomAppBarWithNotification extends StatelessWidget
@@ -32,7 +33,7 @@ class CustomAppBarWithNotification extends StatelessWidget
           DefaultIcon(
             icon: Icon(
               Icons.notifications_outlined,
-              color: Color(0xff1B5E37),
+              color: context.colors.primary,
             ),
           )
         ],

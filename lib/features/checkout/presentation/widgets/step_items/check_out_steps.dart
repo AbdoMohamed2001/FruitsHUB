@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:fruits_app/features/checkout/presentation/widgets/step_items/step_item.dart';
 
 class CheckOutSteps extends StatelessWidget {
@@ -22,6 +23,11 @@ class CheckOutSteps extends StatelessWidget {
   }
 }
 
-List getSteps() {
-  return ['الشحن', 'العنوان', 'الدفع', 'المراجعه'];
+List<String> getSteps() {
+  return [
+    S.current.shipping,
+    S.current.address,
+    S.current.payment,
+    S.current.review,
+  ];
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/cubits/products_cubit/products_cubit.dart';
 
+import '../../../generated/l10n.dart';
 import '../text_styles.dart';
 
 class BestSellerWidget extends StatelessWidget {
@@ -24,7 +25,7 @@ class BestSellerWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'الأكثر مبيعًا',
+              S.of(context).bestSelling,
               style: TextStyles.textStyle16Bold,
             ),
             GestureDetector(
@@ -36,7 +37,7 @@ class BestSellerWidget extends StatelessWidget {
                 );
               },
               child: Text(
-                'المزيد',
+                S.of(context).more,
                 style: TextStyles.textStyle13Regular.copyWith(
                   color: Color(0xff949D9E),
                 ),

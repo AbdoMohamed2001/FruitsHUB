@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:developer' show log;
 
+import 'package:fruits_app/generated/l10n.dart';
+
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fruits_app/core/errors/exceptions.dart';
@@ -66,8 +68,6 @@ class AuthRepoImpl implements AuthRepo {
           await firebaseAuthService.loginUser(email: email, password: password);
       UserEntity userEntity = await getUserData(docId: user.uid);
       await cacheUserData(userEntity: userEntity);
-      log(userEntity.name);
-      log(userEntity.email);
       return right(
         UserModel.fromFireBaseUser(user),
       );
@@ -75,8 +75,7 @@ class AuthRepoImpl implements AuthRepo {
       return left(ServerFailure(message: e.message));
     } catch (e) {
       log('Error in AuthRepo Impl LoginUser : ${e.toString()}');
-      return left(
-          ServerFailure(message: 'هناك خطأ ما برجاء المحاولة في وقت لاحق'));
+      return left(ServerFailure(message: S.current.genericErrorTryLater));
     }
   }
 
@@ -96,8 +95,7 @@ class AuthRepoImpl implements AuthRepo {
     } catch (e) {
       deleteUserMethod(user);
       log('Error in AuthRepo Impl GoogleSignIn : ${e.toString()}');
-      return left(
-          ServerFailure(message: 'هناك خطأ ما برجاء المحاولة في وقت لاحق'));
+      return left(ServerFailure(message: S.current.genericErrorTryLater));
     }
   }
 
@@ -116,8 +114,7 @@ class AuthRepoImpl implements AuthRepo {
     } catch (e) {
       deleteUserMethod(user);
       log('Error in AuthRepo Impl FacebookSignIn : ${e.toString()}');
-      return left(
-          ServerFailure(message: 'هناك خطأ ما برجاء المحاولة في وقت لاحق'));
+      return left(ServerFailure(message: S.current.genericErrorTryLater));
     }
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fruits_app/core/utils/constants.dart';
 import 'package:fruits_app/core/utils/text_styles.dart';
@@ -49,11 +50,10 @@ class PageViewItem extends StatelessWidget {
                     Navigator.pushReplacementNamed(context, '/login');
                   },
                   child: Text(
-                    'تخط',
-                    style: TextStyle(
+                    S.of(context).skip,
+                    style: TextStyles.textStyle13SemiBold.copyWith(
                       fontWeight: FontWeight.w400,
-                      fontSize: 13,
-                      color: Color(0xff949D9E),
+                      color: const Color(0xff949D9E),
                     ),
                   ),
                 ),

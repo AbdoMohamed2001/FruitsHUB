@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 
-import '../../../../../../core/utils/app_colors.dart';
+import '../../../../../../core/utils/app_theme.dart';
 import '../../../../../../core/utils/text_styles.dart';
 
+/// Password field with a show/hide eye. The look comes from the theme.
 class PasswordFormField extends StatefulWidget {
   const PasswordFormField({
     super.key,
@@ -11,6 +13,7 @@ class PasswordFormField extends StatefulWidget {
     required this.containsSuffix,
     this.onSaved,
     this.onChanged,
+    this.isRequired = true,
   });
 
   final String hintText;
@@ -18,6 +21,7 @@ class PasswordFormField extends StatefulWidget {
   final bool containsSuffix;
   final void Function(String?)? onSaved;
   final void Function(String?)? onChanged;
+  final bool isRequired;
 
   @override
   State<PasswordFormField> createState() => _PasswordFormFieldState();
@@ -25,64 +29,34 @@ class PasswordFormField extends StatefulWidget {
 
 class _PasswordFormFieldState extends State<PasswordFormField> {
   bool isObscure = true;
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       onSaved: widget.onSaved,
       onChanged: widget.onChanged,
       validator: (value) {
-        if (value == null || value.isEmpty) {
-          return 'هذا الحقل مطلوب';
+        if (widget.isRequired && (value == null || value.isEmpty)) {
+          return S.of(context).fieldRequired;
         }
         return null;
       },
-      style: TextStyles.textStyle16SemiBold.copyWith(
-        decoration: TextDecoration.none,
-        decorationThickness: 0,
-      ),
+      style: TextStyles.textStyle16SemiBold
+          .copyWith(color: context.colors.onSurface),
       keyboardType: widget.textInputType,
       obscureText: isObscure,
       obscuringCharacter: '●',
       decoration: InputDecoration(
-        contentPadding:
-            EdgeInsets.only(right: 20, left: 20, top: 15, bottom: 17),
-        fillColor: Color(0xffF9FAFA),
         hintText: widget.hintText,
-        hintStyle: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.bold,
-          color: Color(0xff949D9E),
-        ),
-        filled: true,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(width: 1, color: Color(0xffE6E9EA)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(width: 1, color: Color(0xffE6E9EA)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(width: 1, color: Color(0xffE6E9EA)),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(width: 1, color: AppColors.kPrimary),
-        ),
-        errorStyle: TextStyles.textStyle13Regular,
+        prefixIcon: const Icon(Icons.lock_outline_rounded, size: 20),
         suffixIcon: widget.containsSuffix
             ? IconButton(
-                padding: EdgeInsets.symmetric(horizontal: 33),
-                onPressed: () {
-                  isObscure = !isObscure;
-                  setState(() {});
-                },
+                onPressed: () => setState(() => isObscure = !isObscure),
                 icon: Icon(
                   isObscure
-                      ? Icons.visibility_rounded
-                      : Icons.visibility_off_rounded,
-                  color: Color(0xffC9CECF),
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                  size: 20,
                 ),
               )
             : null,

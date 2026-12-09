@@ -2,11 +2,23 @@ import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:fruits_app/core/errors/exceptions.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class FirebaseAuthService {
   Future deleteUser() async {
     await FirebaseAuth.instance.currentUser?.delete();
+  }
+
+  /// Signs out of Firebase and any social provider used to sign in.
+  Future<void> signOut() async {
+    try {
+      await GoogleSignIn().signOut();
+    } catch (_) {}
+    try {
+      await FacebookAuth.instance.logOut();
+    } catch (_) {}
+    await FirebaseAuth.instance.signOut();
   }
 
   Future<User> registerUser(
@@ -20,13 +32,13 @@ class FirebaseAuthService {
       return credential.user!;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
-        throw CustomExceptions(message: 'كلمة السر ضعيفة جدا');
+        throw CustomExceptions(message: S.current.weakPassword);
       } else if (e.code == 'email-already-in-use') {
-        throw CustomExceptions(message: 'هذا البريد الإلكتروني مستخدم من قبل ');
+        throw CustomExceptions(message: S.current.emailAlreadyInUse);
       }
-      throw CustomExceptions(message: 'هناك خطأ برجاء المحاولة في وقت لاحق');
+      throw CustomExceptions(message: S.current.genericErrorTryLater);
     } catch (e) {
-      throw CustomExceptions(message: 'هناك خطأ برجاء المحاولة في وقت لاحق');
+      throw CustomExceptions(message: S.current.genericErrorTryLater);
     }
   }
 
@@ -39,23 +51,21 @@ class FirebaseAuthService {
     } on FirebaseAuthException catch (e) {
       log('Error in Firebase Auth LoginUser : ${e.toString()}');
       if (e.code == 'user-not-found') {
-        throw CustomExceptions(message: 'هذا البريد الإلكتروني غير موجود');
+        throw CustomExceptions(message: S.current.userNotFound);
       } else if (e.code == 'wrong-password') {
-        throw CustomExceptions(
-            message: 'البريد الإلكترونى او كلمة السر غير صحيح');
+        throw CustomExceptions(message: S.current.wrongEmailOrPassword);
       } else if (e.code == 'invalid-email') {
-        throw CustomExceptions(message: 'صيغة البريد الإلكتروني غير صحيحة');
+        throw CustomExceptions(message: S.current.invalidEmail);
       } else if (e.code == 'network-request-failed') {
-        throw CustomExceptions(message: 'تحقق من اتصالك بالإنترنت');
+        throw CustomExceptions(message: S.current.checkInternet);
       } else if (e.code == 'invalid-credential') {
-        throw CustomExceptions(
-            message: 'البريد الإلكترونى او كلمة السر غير صحيحة.');
+        throw CustomExceptions(message: S.current.wrongEmailOrPassword);
       }
       log('Error in Firebase Auth LoginUser : ${e.toString()}');
-      throw CustomExceptions(message: 'هناك خطأ برجاء المحاولة في وقت لاحق');
+      throw CustomExceptions(message: S.current.genericErrorTryLater);
     } catch (e) {
       log('Error in Firebase Auth LoginUser : ${e.toString()}');
-      throw CustomExceptions(message: 'هناك خطأ برجاء المحاولة في وقت لاحق');
+      throw CustomExceptions(message: S.current.genericErrorTryLater);
     }
   }
 
@@ -72,15 +82,15 @@ class FirebaseAuthService {
           .user!;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'account-exists-with-different-credential') {
-        throw CustomExceptions(message: 'هذا الحساب مسجل من قبل');
+        throw CustomExceptions(message: S.current.accountAlreadyRegistered);
       } else if (e.code == 'network-request-failed') {
-        throw CustomExceptions(message: 'تحقق من اتصالك بالانترنت');
+        throw CustomExceptions(message: S.current.checkInternet);
       }
       log('Firebase Auth Google SignIn Error: ${e.toString()}');
-      throw CustomExceptions(message: 'هناك خطأ برجاء المحاولة في وقت لاحق');
+      throw CustomExceptions(message: S.current.genericErrorTryLater);
     } catch (e) {
       log('Error in Firebase Auth LoginUser : ${e.toString()}');
-      throw CustomExceptions(message: 'هناك خطأ برجاء المحاولة في وقت لاحق');
+      throw CustomExceptions(message: S.current.genericErrorTryLater);
     }
   }
 
@@ -96,10 +106,10 @@ class FirebaseAuthService {
           .user!;
     } on FirebaseAuthException catch (e) {
       log('Firebase Auth Facebook SignIn Error: ${e.toString()}');
-      throw CustomExceptions(message: 'هناك خطأ برجاء المحاولة في وقت لاحق');
+      throw CustomExceptions(message: S.current.genericErrorTryLater);
     } catch (e) {
       log('Firebase Auth Facebook SignIn Error: ${e.toString()}');
-      throw CustomExceptions(message: 'هناك خطأ برجاء المحاولة في وقت لاحق');
+      throw CustomExceptions(message: S.current.genericErrorTryLater);
     }
   }
 

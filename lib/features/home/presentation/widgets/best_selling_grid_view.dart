@@ -22,10 +22,10 @@ class BestSellingGridView extends StatelessWidget {
           childCount: products.length,
         ),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          childAspectRatio: 163 / 214,
+          childAspectRatio: 0.62,
           crossAxisCount: 2,
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 16,
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
         ),
       ),
     );

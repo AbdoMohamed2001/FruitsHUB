@@ -8,12 +8,16 @@ class Assets {
   static const String boldShoppingCartBold =
       'assets/images/icons/bold/shopping-cart-bold.svg';
   static const String boldUserBold = 'assets/images/icons/bold/user-bold.svg';
+  static const String imagesAppIcon = 'assets/images/app_icon.png';
+  static const String imagesAppIconForeground =
+      'assets/images/app_icon_foreground.png';
   static const String imagesApple = 'assets/images/apple.svg';
   static const String imagesArrowSwapHorizontal =
       'assets/images/arrow-swap-horizontal.png';
   static const String imagesAvacado = 'assets/images/avacado.png';
   static const String imagesAvatar = 'assets/images/avatar.png';
   static const String imagesBox = 'assets/images/box.svg';
+  static const String imagesBrotinBar = 'assets/images/brotin-bar.jpg';
   static const String imagesCalendar = 'assets/images/calendar.svg';
   static const String imagesCalories = 'assets/images/calories.svg';
   static const String imagesCamera = 'assets/images/Camera.svg';
@@ -33,12 +37,16 @@ class Assets {
   static const String imagesLogo = 'assets/images/logo.svg';
   static const String imagesLotus = 'assets/images/lotus.svg';
   static const String imagesMagicpen = 'assets/images/magicpen.svg';
+  static const String imagesMamoulOffer = 'assets/images/mamoul-offer.jpg';
+  static const String imagesMawlanaLogo = 'assets/images/mawlana_logo.png';
   static const String imagesNoResult = 'assets/images/no-result.png';
   static const String imagesNoResult2 = 'assets/images/no-result2.png';
   static const String imagesNotification = 'assets/images/notification.svg';
+  static const String imagesNuts = 'assets/images/nuts.jpg';
   static const String imagesOfferEllipse = 'assets/images/offer-Ellipse.svg';
   static const String imagesOfferRectangle =
       'assets/images/offer-Rectangle.png';
+  static const String imagesPennut = 'assets/images/pennut.jpg';
   static const String imagesPineapple = 'assets/images/pineapple.svg';
   static const String imagesPlanet = 'assets/images/planet.svg';
   static const String imagesPlusIcon = 'assets/images/plus-icon.svg';

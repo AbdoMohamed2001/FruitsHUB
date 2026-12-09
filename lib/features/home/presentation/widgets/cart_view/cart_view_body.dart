@@ -1,10 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fruits_app/core/utils/functions/format_price.dart';
+import 'package:fruits_app/generated/l10n.dart';
+import 'package:fruits_app/core/utils/app_theme.dart';
 import 'package:fruits_app/core/utils/text_styles.dart';
 import 'package:fruits_app/core/utils/widgets/custom_button.dart';
 import 'package:fruits_app/features/home/presentation/cubits/cart_cubit/cart_cubit.dart';
-import 'package:go_router/go_router.dart';
 import 'product_cart_list_view.dart';
 
 class CartViewBody extends StatelessWidget {
@@ -18,7 +19,7 @@ class CartViewBody extends StatelessWidget {
           children: [
             AppBar(
               title: Text(
-                'السلة',
+                S.of(context).cart,
                 style: TextStyles.textStyle19Bold,
               ),
               centerTitle: true,
@@ -27,25 +28,27 @@ class CartViewBody extends StatelessWidget {
             Container(
               height: 41,
               width: double.infinity,
+              margin: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: Color(0xffEBF9F1),
-                borderRadius: BorderRadius.circular(10),
+                color: context.colors.surface,
+                borderRadius: BorderRadius.circular(20),
               ),
               child: Center(
                 child: Text(
-                  'لديك ${context.watch<CartCubit>().cartEntity.cartItems.length} منتجات في سله التسوق',
+                  S.of(context).cartItemsCount(
+                      context.watch<CartCubit>().cartEntity.cartItems.length),
                   style: TextStyles.textStyle13SemiBold,
                 ),
               ),
             ),
-            SizedBox(height: 24),
+            SizedBox(height: 16),
             CartViewListView(
               cartItems: context.watch<CartCubit>().cartEntity.cartItems,
             ),
           ],
         ),
         Positioned(
-          bottom: 70,
+          bottom: 16,
           left: 0,
           right: 0,
           child: Padding(
@@ -54,11 +57,9 @@ class CartViewBody extends StatelessWidget {
               visible:
                   context.watch<CartCubit>().cartEntity.calcTotalPrice() > 0,
               child: CustomButton(
-                onPressed: () {
-                  context.push('/check_out');
-                },
-                text:
-                    'الدفع  ${context.watch<CartCubit>().cartEntity.calcTotalPrice()} جنيه',
+                onPressed: () => Navigator.pushNamed(context, '/check_out'),
+                text: S.of(context).payTotal(formatPrice(
+                    context.watch<CartCubit>().cartEntity.calcTotalPrice())),
               ),
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:fruits_app/core/utils/widgets/custom_button.dart';
 import 'package:fruits_app/features/checkout/presentation/widgets/step_pages/check_out_page_view.dart';
 import 'package:fruits_app/features/checkout/presentation/widgets/step_items/check_out_steps.dart';
@@ -41,7 +42,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
           ),
           CustomButton(
             onPressed: () {},
-            text: 'التالى',
+            text: S.of(context).next,
           ),
           SizedBox(
             height: MediaQuery.of(context).size.height * 0.178,

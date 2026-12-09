@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:fruits_app/core/utils/widgets/custom_check_box.dart';
 import 'package:fruits_app/core/utils/widgets/default_form_field.dart';
 
@@ -17,14 +18,14 @@ class NewPaymentViewBody extends StatelessWidget {
         children: [
           SizedBox(height: 28),
           DefaultFormField(
-            hintText: 'اسم حامل البطاقه',
+            hintText: S.of(context).cardHolderName,
             textInputType: TextInputType.text,
             containsSuffix: false,
             onSaved: (value) {},
           ),
           SizedBox(height: 8),
           DefaultFormField(
-            hintText: 'رقم البطاقة',
+            hintText: S.of(context).cardNumber,
             textInputType: TextInputType.text,
             containsSuffix: false,
             onSaved: (value) {},
@@ -34,7 +35,7 @@ class NewPaymentViewBody extends StatelessWidget {
             children: [
               Expanded(
                 child: DefaultFormField(
-                  hintText: 'تاريخ الصلاحيه',
+                  hintText: S.of(context).expiryDate,
                   textInputType: TextInputType.datetime,
                   containsSuffix: false,
                   onSaved: (value) {},
@@ -53,11 +54,11 @@ class NewPaymentViewBody extends StatelessWidget {
           SizedBox(height: 16),
           CustomCheckBox(
             isChecked: (value) {},
-            text: 'جعل البطاقة افتراضية',
+            text: S.of(context).makeCardDefault,
           ),
           Spacer(),
           CustomButton(
-            text: '+ أضف وسيلة دفع جديده',
+            text: S.of(context).addNewPaymentMethod,
             onPressed: () {},
           ),
           SizedBox(height: 106),

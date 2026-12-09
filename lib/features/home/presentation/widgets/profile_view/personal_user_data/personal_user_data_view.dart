@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/utils/functions/build_error_bar.dart';
 import 'package:fruits_app/core/utils/widgets/custom_app_bar.dart';
@@ -12,12 +13,12 @@ class PersonalUserDataView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'الملف الشخصي'),
+      appBar: CustomAppBar(title: S.of(context).profile),
       body: SafeArea(
           child: BlocConsumer<ProfileCubit, ProfileState>(
               listener: (context, state) {
         if (state is ProfileFailure) {
-          showSnackBar(context, state.failMessage);
+          showSnackBar(context, state.failMessage, type: AppSnackBarType.error);
         } else if (state is ProfileSuccess) {
           // showSnackBar(context, 'تم تعديل البينات بنجاح ');
         }

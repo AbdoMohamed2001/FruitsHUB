@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:fruits_app/core/utils/app_colors.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../../core/utils/text_styles.dart';
 
@@ -60,25 +60,20 @@ class _TermsWidgetState extends State<TermsWidget> {
         Expanded(
           child: RichText(
             text: TextSpan(
-              text: 'من خلال إنشاء حساب ، فإنك توافق على ',
+              text: S.of(context).termsPrefix,
               style: TextStyles.textStyle16SemiBold.copyWith(
-                color: Color(0xff616A6B),
-                fontFamily: GoogleFonts.cairo().fontFamily,
+                color: const Color(0xff616A6B),
               ),
               children: [
                 TextSpan(
-                  text: 'الشروط ',
-                  style: TextStyle(
-                    color: Colors.green[700],
-                    fontWeight: FontWeight.bold,
-                  ),
+                  text: S.of(context).termsTerms,
+                  style: TextStyles.textStyle16Bold
+                      .copyWith(color: Colors.green[700]),
                 ),
                 TextSpan(
-                  text: 'والأحكام الخاصة بنا ',
-                  style: TextStyle(
-                    color: Colors.green[700],
-                    fontWeight: FontWeight.bold,
-                  ),
+                  text: S.of(context).termsConditions,
+                  style: TextStyles.textStyle16Bold
+                      .copyWith(color: Colors.green[700]),
                 ),
               ],
             ),

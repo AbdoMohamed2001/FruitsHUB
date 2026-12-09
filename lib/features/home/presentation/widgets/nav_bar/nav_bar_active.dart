@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../../../core/utils/app_theme.dart';
 import '../../../../../core/utils/text_styles.dart';
 
+/// Selected tab: a filled pill with the icon and its label.
 class NavBarActiveItem extends StatelessWidget {
   const NavBarActiveItem({super.key, required this.image, required this.text});
 
@@ -10,39 +12,30 @@ class NavBarActiveItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 30,
+    final colors = context.colors;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      height: 44,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
-        color: Color(0xffeeeeee),
-        borderRadius: BorderRadius.circular(16),
+        color: colors.primary,
+        borderRadius: BorderRadius.circular(22),
       ),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            height: 30,
-            decoration: BoxDecoration(
-              color: Color(0xff1b5e37),
-              borderRadius: BorderRadius.circular(32),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(6.0),
-              child: SvgPicture.asset(
-                alignment: Alignment.center,
-                width: 16,
-                height: 16,
-                image,
-                color: Colors.white,
-                fit: BoxFit.fitHeight,
-              ),
-            ),
+          SvgPicture.asset(
+            image,
+            width: 18,
+            height: 18,
+            colorFilter: ColorFilter.mode(colors.onPrimary, BlendMode.srcIn),
           ),
-          SizedBox(width: 4),
+          const SizedBox(width: 6),
           Text(
             text,
             style: TextStyles.textStyle11SemiBold
-                .copyWith(color: Color(0xff1B5E37)),
+                .copyWith(color: colors.onPrimary),
           ),
-          SizedBox(width: 7),
         ],
       ),
     );

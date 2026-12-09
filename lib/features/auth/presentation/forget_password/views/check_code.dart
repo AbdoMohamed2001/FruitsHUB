@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:fruits_app/core/utils/constants.dart';
 import 'package:fruits_app/core/utils/text_styles.dart';
 import 'package:fruits_app/core/utils/widgets/custom_app_bar.dart';
@@ -11,7 +12,7 @@ class CheckCode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'التحقق من الرمز'),
+      appBar: CustomAppBar(title: S.of(context).verifyCode),
       body: CheckCodeBody(),
     );
   }

@@ -1,20 +1,27 @@
 import 'package:fruits_app/core/entities/product_entity.dart';
 import 'package:fruits_app/features/home/domain/entities/fav_product_entity.dart';
 
+import '../../entities/localized_text.dart';
 import '../../entities/review_entity.dart';
 
 ProductEntity getDummyProduct() {
   return ProductEntity(
-    name: "Organic Avocado",
+    localizedName: const LocalizedText(
+        en: 'Organic Avocado', ar: 'أفوكادو عضوي', my: 'Avokado Organik'),
     price: 3.99,
     code: "AVC123",
-    description: "Fresh organic avocado, perfect for salads and toast.",
+    localizedDescription: const LocalizedText(
+      en: 'Fresh organic avocado, perfect for salads and toast.',
+      ar: 'أفوكادو عضوي طازج، مثالي للسلطات والتوست.',
+      my: 'Avokado organik segar, sesuai untuk salad dan roti bakar.',
+    ),
+    category: "category.",
     isFeatured: true,
     docId: 'dummyId',
     imageUrl:
         "https://m.media-amazon.com/images/I/61dV53UuRVS._AC_UF894,1000_QL80_.jpg",
     expMonths: 2,
-    isOrganic: true,
+    inOffer: true,
     noOfCalories: 160,
     noOfGrams: 200,
     avgRating: 4.7,

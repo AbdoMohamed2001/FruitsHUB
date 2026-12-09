@@ -1,28 +1,36 @@
 import 'package:flutter/material.dart';
 
+import '../app_theme.dart';
+
+/// Round back button used in app bars. Follows the theme, and the arrow
+/// points the right way in both Arabic (RTL) and English/Malay (LTR).
 class ArrowBackWidget extends StatelessWidget {
-  const ArrowBackWidget({
-    super.key,
-  });
+  const ArrowBackWidget({super.key, this.onTap});
+
+  /// Defaults to closing the current screen.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        shape: BoxShape.circle,
-        border:
-            Border.all(color: Color(0xffF1F1F5), width: 1), // Circular border
-      ),
-      child: IconButton(
-        padding: EdgeInsets.all(0),
-        // focusColor: Colors.white,
-        onPressed: () {
-          Navigator.pop(context);
-        },
-        icon: Icon(
-          Icons.keyboard_arrow_right_sharp,
-          size: 28,
+    final colors = context.colors;
+    return Center(
+      child: Material(
+        color: colors.surface,
+        shape: CircleBorder(
+          side: BorderSide(color: colors.outlineVariant, width: 1.5),
+        ),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap ?? () => Navigator.maybePop(context),
+          child: SizedBox(
+            width: 42,
+            height: 42,
+            child: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 18,
+              color: colors.onSurface,
+            ),
+          ),
         ),
       ),
     );

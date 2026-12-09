@@ -1,4 +1,5 @@
 import 'package:dots_indicator/dots_indicator.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:fruits_app/core/utils/app_colors.dart';
 import 'package:fruits_app/core/utils/constants.dart';
@@ -59,7 +60,7 @@ class _OnBoardingBodyState extends State<OnBoardingBody> {
                 Prefs.setBool(kIsOnBoardingSeen, true);
                 Navigator.pushReplacementNamed(context, '/login');
               },
-              text: 'ابدأ الان',
+              text: S.of(context).startNow,
             ),
           ),
         ),

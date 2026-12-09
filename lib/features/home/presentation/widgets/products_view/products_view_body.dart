@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fruits_app/core/cubits/products_cubit/products_cubit.dart';
-import 'package:fruits_app/core/utils/constants.dart';
-import 'package:fruits_app/core/utils/functions/custom_blured_bottom_sheet.dart';
-import 'package:fruits_app/core/utils/widgets/best_seller_widget.dart';
-import 'package:fruits_app/features/home/presentation/widgets/best_selling_grid_view_builder.dart';
-import 'package:fruits_app/features/home/presentation/widgets/products_view/products_list_view_builder.dart';
-import 'package:fruits_app/features/home/presentation/widgets/search_view/search_bar_disabled.dart';
-import '../../../../../core/utils/text_styles.dart';
-import '../../../../../core/utils/widgets/default_icon.dart';
-import '../../../../../generated/assets.dart';
 
+import '../../../../../core/repos/products_repos/product_repo.dart';
+import '../../../../../core/services/get_it_services_locator.dart';
+import '../../../../../core/utils/constants.dart';
+import '../../../../../core/utils/widgets/scroll_to_top_button.dart';
+import '../../cubits/discover_cubit/discover_cubit.dart';
+import 'discover_header.dart';
+import 'discover_sections_sliver.dart';
+
+/// Products tab = "Discover": title + search, then curated rows
+/// (recommended, new arrivals, on sale, one per category).
 class ProductsViewBody extends StatefulWidget {
   const ProductsViewBody({super.key});
 
@@ -19,87 +19,50 @@ class ProductsViewBody extends StatefulWidget {
 }
 
 class _ProductsViewBodyState extends State<ProductsViewBody> {
+  late final DiscoverCubit _cubit = DiscoverCubit(getIt.get<ProductRepo>())
+    ..load();
+  final _scrollController = ScrollController();
+
   @override
-  void initState() {
-    super.initState();
-    context.read<ProductsCubit>().getFeaturedProducts();
-    context.read<ProductsCubit>().getBestSealingProducts();
+  void dispose() {
+    _cubit.close();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    getIt.get<ProductRepo>().clearCache();
+    await _cubit.load();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-      child: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Column(
-              children: [
-                //appBar
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(),
-                    Text(
-                      'المنتجات',
-                      style: TextStyles.textStyle19Bold,
-                    ),
-                    DefaultIcon(
-                        icon: Icon(
-                      Icons.notifications_outlined,
-                      color: Color(0xff1B5E37),
-                    )),
-                  ],
+    return BlocProvider.value(
+      value: _cubit,
+      child: Stack(
+        children: [
+          RefreshIndicator(
+            onRefresh: _refresh,
+            child: CustomScrollView(
+              controller: _scrollController,
+              slivers: const [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                        kHorizontalPadding, 8, kHorizontalPadding, 24),
+                    child: DiscoverHeader(),
+                  ),
                 ),
-                SizedBox(height: 16),
-                //SearchBar
-                DisabledSearchBar(),
-                SizedBox(height: 16),
-                //Products
-                Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'منتجاتنا',
-                          style: TextStyles.textStyle16Bold,
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            showBlurredBottomSheet(context);
-                          },
-                          child: Container(
-                            width: 44,
-                            height: 31,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(4),
-                              border: Border.all(
-                                width: 1,
-                                color: Color(0xffCACECE).withOpacity(0.4),
-                              ),
-                            ),
-                            child:
-                                Image.asset(Assets.imagesArrowSwapHorizontal),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 8),
-                    //productsListView
-                  ],
-                ),
+                DiscoverSectionsSliver(),
+                SliverToBoxAdapter(child: SizedBox(height: 16)),
               ],
             ),
           ),
-          ProductsListViewBuilder(),
-          SliverToBoxAdapter(
-            child: BestSellerWidget(
-              pageRouteName: '/best_sealing',
-              spaceBeforeWidget: 24,
-            ),
+          PositionedDirectional(
+            end: 16,
+            bottom: 16,
+            child: ScrollToTopButton(controller: _scrollController),
           ),
-          BestSellingGridViewBuilder(),
         ],
       ),
     );

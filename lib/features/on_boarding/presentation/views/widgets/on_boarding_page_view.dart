@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:fruits_app/features/on_boarding/presentation/views/widgets/page_view_item.dart';
 import 'package:fruits_app/generated/assets.dart';
+import 'package:fruits_app/generated/l10n.dart';
+import 'package:fruits_app/core/utils/widgets/app_logo.dart';
+import 'package:fruits_app/core/utils/text_styles.dart';
 
 class OnBoardingPageView extends StatelessWidget {
   const OnBoardingPageView({super.key, required this.pageController});
@@ -15,35 +18,15 @@ class OnBoardingPageView extends StatelessWidget {
             isVisible: true,
             image: Assets.imagesFruitbasket,
             bgImage: Assets.imagesFirstPageBG,
-            subtitle:
-                'اكتشف تجربة تسوق فريدة مع FruitHUB. استكشف مجموعتنا الواسعة من الفواكه الطازجة الممتازة واحصل على أفضل العروض والجودة العالية.',
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              textDirection: TextDirection.rtl,
+            subtitle: S.of(context).onBoardingDescription1,
+            title: Column(
               children: [
                 Text(
-                  'مرحبًا بك في',
-                  style: TextStyle(
-                    fontSize: 23,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  S.of(context).welcomeTo,
+                  style: TextStyles.textStyle23Bold,
                 ),
-                Text(
-                  'HUB ',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 23,
-                    color: Color(0xffF4A91F),
-                  ),
-                ),
-                Text(
-                  'Fruit',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 23,
-                    color: Color(0xff1B5E37),
-                  ),
-                ),
+                SizedBox(height: 10),
+                AppLogo(height: 48),
               ],
             ),
           ),
@@ -51,14 +34,10 @@ class OnBoardingPageView extends StatelessWidget {
             isVisible: false,
             image: Assets.imagesPineapple,
             bgImage: Assets.imagesFirstPageBG,
-            subtitle:
-                'نقدم لك أفضل الفواكه المختارة بعناية. اطلع على التفاصيل والصور والتقييمات لتتأكد من اختيار الفاكهة المثالية ا',
+            subtitle: S.of(context).onBoardingDescription2,
             title: Text(
-              'ابحث وتسوق',
-              style: TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.w700,
-              ),
+              S.of(context).searchAndShop,
+              style: TextStyles.textStyle23Bold,
             ),
           ),
         ],

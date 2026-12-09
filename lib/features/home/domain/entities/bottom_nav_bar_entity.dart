@@ -1,4 +1,5 @@
 import '../../../../generated/assets.dart';
+import '../../../../generated/l10n.dart';
 
 class BottomNavBarEntity {
   final int index;
@@ -17,25 +18,25 @@ class BottomNavBarEntity {
 List<BottomNavBarEntity> get bottomNavBarList => [
       BottomNavBarEntity(
         index: 0,
-        title: 'الرئيسية',
+        title: S.current.home,
         activeIcon: Assets.boldHomeBold,
         inActiveIcon: Assets.outlinedHomeOutlined,
       ),
       BottomNavBarEntity(
         index: 1,
-        title: 'المنتجات',
+        title: S.current.products,
         activeIcon: Assets.boldCategoriesBold,
         inActiveIcon: Assets.outlinedCategoriesOutlined,
       ),
       BottomNavBarEntity(
         index: 2,
-        title: 'سلة التسوق',
+        title: S.current.shoppingCart,
         activeIcon: Assets.boldShoppingCartBold,
         inActiveIcon: Assets.outlinedShoppingCartOutlined,
       ),
       BottomNavBarEntity(
         index: 3,
-        title: 'حسابي',
+        title: S.current.myAccount,
         activeIcon: Assets.boldUserBold,
         inActiveIcon: Assets.outlinedUserOutlined,
       ),

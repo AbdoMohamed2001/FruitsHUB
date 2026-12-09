@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/utils/functions/build_error_bar.dart';
 import 'package:fruits_app/features/home/presentation/cubits/cart_cubit/cart_cubit.dart';
@@ -21,10 +22,13 @@ class MainViewBody extends StatelessWidget {
     return BlocListener<CartCubit, CartState>(
       listener: (context, state) {
         if (state is CartProductAddedSuccess) {
-          showSnackBar(context, 'تم اضافة المنتج الى السلة');
+          showSnackBar(context, S.of(context).addedToCart,
+              type: AppSnackBarType.success,
+              icon: Icons.add_shopping_cart_rounded);
         }
         if (state is CartItemRemovedSuccess) {
-          showSnackBar(context, 'تم حذف المنتج من السلة');
+          showSnackBar(context, S.of(context).removedFromCart,
+              icon: Icons.remove_shopping_cart_outlined);
         }
       },
       child: IndexedStack(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/utils/functions/build_error_bar.dart';
 import 'package:fruits_app/core/utils/text_styles.dart';
@@ -37,7 +38,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
             ),
             //email
             DefaultFormField(
-              hintText: 'البريد الإلكتروني',
+              hintText: S.of(context).email,
               textInputType: TextInputType.emailAddress,
               containsSuffix: false,
               onSaved: (value) {
@@ -49,7 +50,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
             ),
             //password
             DefaultFormField(
-              hintText: 'كلمة المرور',
+              hintText: S.of(context).password,
               textInputType: TextInputType.visiblePassword,
               containsSuffix: true,
               onSaved: (value) {
@@ -66,7 +67,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     Navigator.pushReplacementNamed(context, '/forget');
                   },
                   child: Text(
-                    'نسيت كلمة المرور؟',
+                    S.of(context).forgotPasswordQuestion,
                     style: TextStyles.textStyle13SemiBold.copyWith(
                       color: Color(0xff2D9F5D),
                     ),
@@ -88,7 +89,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                   return;
                 }
               },
-              text: 'تسجيل دخول',
+              text: S.of(context).login,
             ),
             SizedBox(
               height: 45,
@@ -98,7 +99,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'لا تمتلك حساب؟',
+                  S.of(context).noAccount,
                   style: TextStyles.textStyle16SemiBold.copyWith(
                     color: Color(0xff949D9E),
                   ),
@@ -108,7 +109,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     Navigator.pushReplacementNamed(context, '/register');
                   },
                   child: Text(
-                    ' قم بإنشاء حساب',
+                    ' ${S.of(context).createAccount}',
                     style: TextStyles.textStyle16SemiBold.copyWith(
                       color: AppColors.kPrimary,
                     ),
@@ -119,7 +120,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
             SizedBox(
               height: 49,
             ),
-            OrWidget(text: 'أو'),
+            OrWidget(text: S.of(context).or),
             SizedBox(
               height: 31,
             ),
@@ -128,7 +129,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
               onTap: () {
                 context.read<LoginCubit>().loginWithGoogle();
               },
-              text: 'تسجيل بواسطة جوجل',
+              text: S.of(context).signInWithGoogle,
               image: Assets.imagesGoogle,
             ),
             SizedBox(
@@ -136,9 +137,9 @@ class _LoginViewBodyState extends State<LoginViewBody> {
             ),
             SocialButton(
               onTap: () {
-                showSnackBar(context, 'سيتم تفعيل هذه الميزة قريبا ');
+                showSnackBar(context, S.of(context).featureComingSoon);
               },
-              text: 'تسجيل بواسطة أبل',
+              text: S.of(context).signInWithApple,
               image: Assets.imagesApple,
             ),
             SizedBox(
@@ -148,7 +149,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
               onTap: () {
                 context.read<LoginCubit>().loginWithFacebook();
               },
-              text: 'تسجيل بواسطة فيسبوك',
+              text: S.of(context).signInWithFacebook,
               image: Assets.imagesFacebook,
             ),
           ],

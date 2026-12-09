@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:bloc/bloc.dart';
 import 'package:fruits_app/core/services/database_services.dart';
 import 'package:meta/meta.dart';
@@ -52,9 +50,7 @@ class RatingCubit extends Cubit<RatingState> {
     num avgRating = 0;
     for (int i = 0; i < product.reviews.length; i++) {
       totalRating += product.reviews[i].rating;
-      log('this is total rating $totalRating');
       avgRating = totalRating / reviewsLength;
-      log('this is avg rating $avgRating');
     }
     await databaseServices.updateData(
       path: 'products',

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:fruits_app/core/utils/widgets/custom_button.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../../core/utils/constants.dart';
 import '../../../../../../core/utils/text_styles.dart';
@@ -16,7 +16,7 @@ class CheckCodeBody extends StatelessWidget {
         children: <Widget>[
           SizedBox(height: 24),
           Text(
-            'أدخل الرمز الذي أرسلناه إلى عنوان بريد التالي Maxxx@email.com',
+            S.of(context).enterCodeSentTo,
             style: TextStyles.textStyle16SemiBold.copyWith(
               color: Color(0xff616A6B),
             ),
@@ -86,12 +86,12 @@ class CheckCodeBody extends StatelessWidget {
           SizedBox(height: 29),
           CustomButton(
               onPressed: () {
-                context.push('/new_password');
+                Navigator.pushNamed(context, '/new_password');
               },
-              text: 'تحقق من الرمز'),
+              text: S.of(context).verifyCode),
           SizedBox(height: 24),
           Text(
-            'إعادة إرسال الرمز',
+            S.of(context).resendCode,
             style: TextStyles.textStyle16SemiBold
                 .copyWith(color: Color(0xff2D9F5D)),
           ),

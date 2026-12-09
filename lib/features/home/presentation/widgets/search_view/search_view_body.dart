@@ -3,8 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/utils/text_styles.dart';
 import 'package:fruits_app/core/utils/widgets/custom_search_bar.dart';
 import 'package:fruits_app/features/home/presentation/widgets/best_selling_grid_view.dart';
-import 'package:fruits_app/generated/assets.dart';
+import 'package:fruits_app/generated/l10n.dart';
 
+import '../../../../../core/utils/app_theme.dart';
 import '../../cubits/search_cubit/search_cubit.dart';
 
 class SearchViewBody extends StatelessWidget {
@@ -13,128 +14,92 @@ class SearchViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
+      // Hide the keyboard when the user scrolls the results.
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
-        SliverToBoxAdapter(
+        const SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: 16),
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Color(0xff000000).withValues(alpha: 0.04),
-                        blurRadius: 9,
-                        offset: Offset(0, 2),
-                        blurStyle: BlurStyle.outer,
-                      ),
-                    ],
-                  ),
-                  child: CustomSearchBar(
-                    enabled: true,
-                  ),
-                ),
-              ],
-            ),
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: CustomSearchBar(),
           ),
         ),
         BlocBuilder<SearchCubit, SearchState>(
           builder: (context, state) {
-            if (context.read<SearchCubit>().searchResults.isEmpty) {
-              if (state is SearchLoading) {
-                return SliverToBoxAdapter(
-                  child: Column(
-                    children: [
-                      SizedBox(height: 70),
-                      Center(child: CircularProgressIndicator()),
-                    ],
+            return switch (state) {
+              SearchInitial() => _Message(
+                  icon: Icons.search_rounded,
+                  title: S.of(context).search,
+                  subtitle: S.of(context).searchHint,
+                ),
+              SearchLoading() => const SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 60),
+                    child: Center(child: CircularProgressIndicator()),
                   ),
-                );
-              }
-              return SliverToBoxAdapter(
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16),
-                      child: Container(
-                        height: MediaQuery.of(context).size.height * 0.1,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(6),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Color(0xff000000).withValues(alpha: 0.06),
-                              blurRadius: 12,
-                              offset: Offset(0, 4),
-                              blurStyle: BlurStyle.outer,
-                            ),
-                          ],
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 46.0, vertical: 12),
-                          child: Text(
-                            'لاتوجد نتائج بحث',
-                            style: TextStyles.textStyle13SemiBold.copyWith(
-                              color: Color(0xff949D9E),
-                              height: 160 / 100,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: MediaQuery.of(context).size.height * 0.3),
-                    Center(
-                        child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Image.asset(Assets.imagesNoResult2),
-                        Text(
-                          'البحث',
-                          style: TextStyles.textStyle16Bold.copyWith(
-                            color: Color(0xff616A6B),
-                          ),
-                        ),
-                        SizedBox(height: 6),
-                        Text(
-                          'عفوًا... هذه المعلومات غير متوفرة للحظة',
-                          style: TextStyles.textStyle13SemiBold.copyWith(
-                            color: Color(0xff949D9E),
-                            height: 160 / 100,
-                          ),
-                        ),
-                      ],
-                    )),
-                  ],
                 ),
-              );
-            } else {
-              if (state is SearchFailure) {
-                return Column(
-                  children: [
-                    SizedBox(height: 60),
-                    Text(state.message),
-                  ],
-                );
-              } else if (state is SearchSuccess) {
-                return BestSellingGridView(
-                    products: context.read<SearchCubit>().searchResults);
-              }
-              return SliverToBoxAdapter(
-                child: Column(
-                  children: [
-                    SizedBox(height: 70),
-                    Center(child: CircularProgressIndicator()),
-                  ],
+              SearchFailure(:final message) => _Message(
+                  icon: Icons.wifi_off_rounded,
+                  title: message,
                 ),
-              );
-            }
+              SearchSuccess(:final products) when products.isEmpty => _Message(
+                  icon: Icons.search_off_rounded,
+                  title: S.of(context).noSearchResults,
+                  subtitle: S.of(context).infoNotAvailable,
+                ),
+              SearchSuccess(:final products) => SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  sliver: BestSellingGridView(products: products),
+                ),
+            };
           },
-        )
+        ),
       ],
+    );
+  }
+}
+
+class _Message extends StatelessWidget {
+  const _Message({required this.icon, required this.title, this.subtitle});
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(32, 60, 32, 24),
+        child: Column(
+          children: [
+            Container(
+              width: 84,
+              height: 84,
+              decoration: BoxDecoration(
+                color: colors.surface,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 38, color: colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: TextStyles.textStyle16Bold,
+            ),
+            if (subtitle != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                subtitle!,
+                textAlign: TextAlign.center,
+                style: TextStyles.textStyle13SemiBold
+                    .copyWith(color: colors.onSurfaceVariant, height: 1.6),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

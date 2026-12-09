@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:bloc/bloc.dart';
 import 'package:fruits_app/core/entities/product_entity.dart';
 import 'package:fruits_app/core/repos/products_repos/product_repo.dart';
@@ -22,7 +20,6 @@ class ProductsCubit extends Cubit<ProductsState> {
 
   loadCachedFavourites() {
     cachedFavouriteProducts = Prefs.getStringList(kFavProductIds) ?? [];
-    log('this is cached products $cachedFavouriteProducts');
   }
 
 //GET

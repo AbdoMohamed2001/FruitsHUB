@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/services/get_it_services_locator.dart';
 import 'package:fruits_app/core/utils/widgets/custom_app_bar.dart';
@@ -15,7 +16,7 @@ class RegisterView extends StatelessWidget {
     return BlocProvider(
       create: (context) => RegisterUserCubit(authRepo: getIt<AuthRepo>()),
       child: Scaffold(
-        appBar: CustomAppBar(title: 'حساب جديد'),
+        appBar: CustomAppBar(title: S.of(context).newAccount),
         body: RegisterViewBodyBlocConsumer(),
       ),
     );

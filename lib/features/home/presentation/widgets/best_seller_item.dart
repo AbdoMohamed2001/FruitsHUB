@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:fruits_app/core/cubits/products_cubit/products_cubit.dart';
 import 'package:fruits_app/core/entities/product_entity.dart';
-import 'package:fruits_app/core/utils/functions/build_error_bar.dart';
-import 'package:fruits_app/features/home/data/models/fav_product_model.dart';
+import 'package:fruits_app/core/utils/functions/format_price.dart';
+import 'package:fruits_app/features/home/presentation/widgets/favourite_button.dart';
 import 'package:fruits_app/features/home/presentation/cubits/cart_cubit/cart_cubit.dart';
-import '../../../../core/utils/text_styles.dart';
-import '../../../../generated/assets.dart';
+import 'package:fruits_app/features/product/presentation/functions/open_product_details.dart';
 
+import '../../../../core/utils/app_colors.dart';
+import '../../../../core/utils/app_theme.dart';
+import '../../../../core/utils/text_styles.dart';
+
+/// Product card used in the best-selling and category grids.
 class BestSellerItem extends StatelessWidget {
   const BestSellerItem({super.key, required this.productEntity});
 
@@ -16,117 +18,154 @@ class BestSellerItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final hasDiscount = productEntity.discount > 0 &&
+        productEntity.discountedPrice > 0 &&
+        productEntity.discountedPrice < productEntity.price;
+    final shownPrice =
+        hasDiscount ? productEntity.discountedPrice : productEntity.price;
+
     return GestureDetector(
-      onTap: () {
-        Navigator.pushNamed(
-          context,
-          '/product_details',
-          arguments: {
-            'product': productEntity,
-            'cartCubit': context.read<CartCubit>(),
-          },
-        );
-      },
+      onTap: () => openProductDetails(context, productEntity),
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 8),
+        padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
-          color: Color(0xfff3f5f7),
-          borderRadius: BorderRadius.circular(4),
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: colors.outlineVariant, width: 2),
+          boxShadow: [
+            if (!context.isDark)
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 14,
+                offset: const Offset(0, 6),
+              ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Stack(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Image.network(
-                    productEntity.imageUrl!,
-                    width: double.infinity,
-                    height: 125,
-                    fit: BoxFit.fitWidth,
-                  ),
-                ),
-                Positioned(
-                  top: -12,
-                  right: -12,
-                  child: BlocBuilder<ProductsCubit, ProductsState>(
-                    builder: (context, state) {
-                      final cubit = context.watch<ProductsCubit>();
-                      final productId = productEntity.docId;
-                      final isProductInFavList =
-                          cubit.cachedFavouriteProducts.contains(productId);
-                      return IconButton(
-                        onPressed: () {
-                          if (isProductInFavList) {
-                            cubit.removeProductFromFavourite(
-                              productId: productId,
-                            );
-                            showSnackBar(context, 'تم إزالة المنتج من المفضلة');
-                          } else {
-                            var favProductModel = FavouriteProductModel(
-                              docId: productEntity.docId,
-                              name: productEntity.name,
-                              price: productEntity.price,
-                              imageUrl: productEntity.imageUrl!,
-                            );
-                            cubit.addProductToFavourite(
-                              favProductModel: favProductModel,
-                            );
-                            showSnackBar(
-                                context, 'تم اضافة المنتج إلي المفضلة');
-                          }
-                        },
-                        icon: isProductInFavList
-                            ? Icon(
-                                Icons.favorite,
-                                color: Colors.red,
-                              )
-                            : Icon(
-                                Icons.favorite_border_outlined,
-                                color: Colors
-                                    .grey, // color: context.read<FavouriteCubit>().favIconColor,
-                              ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-            Spacer(),
-            Text(
-              productEntity.name,
-              style: TextStyles.textStyle13SemiBold,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
+            // Image panel. It takes whatever height is left, so the card
+            // can't overflow its grid cell.
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Stack(
+                  fit: StackFit.expand,
                   children: [
-                    Text(
-                      '${productEntity.price}جنية ',
-                      style: TextStyles.textStyle13Bold.copyWith(
-                        color: Color(0xffF4A91F),
+                    ColoredBox(
+                      // Product photos have white backgrounds, so keep the
+                      // panel white in dark mode too.
+                      color: Colors.white,
+                      child: Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: productEntity.imageUrl == null
+                            ? const Icon(Icons.image_outlined,
+                                color: Colors.grey)
+                            : Image.network(
+                                productEntity.imageUrl!,
+                                fit: BoxFit.contain,
+                                errorBuilder: (_, __, ___) => const Icon(
+                                  Icons.image_not_supported_outlined,
+                                  color: Colors.grey,
+                                ),
+                              ),
                       ),
                     ),
-                    Text(
-                      ' / الكيلو',
-                      style: TextStyles.textStyle13SemiBold.copyWith(
-                        color: Color(0xffF8C76D),
+                    if (hasDiscount)
+                      PositionedDirectional(
+                        top: 8,
+                        start: 8,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: AppColors.sale,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            '-${productEntity.discount}%',
+                            style: TextStyles.textStyle11SemiBold
+                                .copyWith(color: Colors.white),
+                          ),
+                        ),
                       ),
+                    PositionedDirectional(
+                      top: 6,
+                      end: 6,
+                      child: FavouriteButton(productEntity: productEntity),
                     ),
                   ],
                 ),
-                GestureDetector(
-                  onTap: () {
-                    context.read<CartCubit>().addProductToCart(productEntity);
-                  },
-                  child: CircleAvatar(
-                    backgroundColor: Color(0xff1B5E37),
-                    child: SvgPicture.asset(Assets.imagesPlusIcon),
+              ),
+            ),
+            // Name, price, add to cart
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(6, 8, 2, 2),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    // Room for two lines so every card lines up.
+                    height: 36,
+                    child: Text(
+                      productEntity.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          TextStyles.textStyle13SemiBold.copyWith(height: 1.3),
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              formatPrice(shownPrice),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyles.textStyle16Bold
+                                  .copyWith(color: colors.primary),
+                            ),
+                            if (hasDiscount)
+                              Text(
+                                formatPrice(productEntity.price),
+                                maxLines: 1,
+                                style: TextStyles.textStyle11SemiBold.copyWith(
+                                  color: colors.onSurfaceVariant,
+                                  decoration: TextDecoration.lineThrough,
+                                  decorationColor: colors.onSurfaceVariant,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      // Add to cart
+                      Material(
+                        color: colors.primary,
+                        shape: const CircleBorder(),
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => context
+                              .read<CartCubit>()
+                              .addProductToCart(productEntity),
+                          child: Padding(
+                            padding: const EdgeInsets.all(9),
+                            child: Icon(
+                              Icons.add_shopping_cart_rounded,
+                              size: 18,
+                              color: colors.onPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),

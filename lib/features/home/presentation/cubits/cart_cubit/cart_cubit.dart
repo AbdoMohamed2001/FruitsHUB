@@ -15,17 +15,16 @@ class CartCubit extends Cubit<CartState> {
     cartItems: [],
   );
 
+  /// Adds the product, or increases its quantity if it's already in the cart.
   void addProductToCart(ProductEntity productEntity) {
     try {
-      CartItemEntity cartItem = cartEntity.getCartItemEntity(productEntity);
-      bool isProductAlreadyInCart =
-          cartEntity.isProductExistInCart(productEntity);
-      if (isProductAlreadyInCart) {
-        log('counter Increased');
-        cartItem.increaseCount();
+      final existing = cartEntity.findCartItem(productEntity);
+      if (existing != null) {
+        existing.increaseCount();
       } else {
-        log('new item Added');
-        cartEntity.cartItems.add(cartItem);
+        cartEntity.addCartItemEntity(
+          CartItemEntity(productEntity: productEntity, count: 1),
+        );
       }
       emit(CartProductAddedSuccess());
     } on Exception catch (e) {
@@ -36,7 +35,7 @@ class CartCubit extends Cubit<CartState> {
 
   void removeProductFromCart(CartItemEntity cartItem) {
     try {
-      cartEntity.cartItems.remove(cartItem);
+      cartEntity.removeItemEntity(cartItem);
       emit(CartItemRemovedSuccess());
     } on Exception catch (e) {
       log('Error while trying to remove product from cart in cubit $e');
@@ -45,21 +44,24 @@ class CartCubit extends Cubit<CartState> {
   }
 
   void increaseProductCount(ProductEntity product) {
-    final item = cartEntity.getCartItemEntity(product);
-    if (!cartEntity.isProductExistInCart(product)) {
-      cartEntity.cartItems.add(item);
+    final existing = cartEntity.findCartItem(product);
+    if (existing != null) {
+      existing.increaseCount();
     } else {
-      item.increaseCount();
+      cartEntity.addCartItemEntity(
+        CartItemEntity(productEntity: product, count: 1),
+      );
     }
     emit(CartItemUpdated());
   }
 
   void decreaseProductCount(ProductEntity product) {
-    final item = cartEntity.getCartItemEntity(product);
-    if (item.count > 1) {
-      item.decreaseCount();
+    final existing = cartEntity.findCartItem(product);
+    if (existing == null) return;
+    if (existing.count > 1) {
+      existing.decreaseCount();
     } else {
-      cartEntity.removeItemEntity(item);
+      cartEntity.removeItemEntity(existing);
     }
     emit(CartItemUpdated());
   }

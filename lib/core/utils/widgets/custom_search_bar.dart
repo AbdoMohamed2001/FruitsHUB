@@ -1,111 +1,83 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:fruits_app/features/home/presentation/cubits/search_cubit/search_cubit.dart';
-import '../../../generated/assets.dart';
 
+import '../../../generated/l10n.dart';
+import '../app_theme.dart';
+import '../text_styles.dart';
+
+/// The live search field on the search screen. Opens the keyboard
+/// automatically and searches as you type.
 class CustomSearchBar extends StatefulWidget {
   const CustomSearchBar({
     super.key,
     this.onChanged,
-    this.enabled = false,
-    // required this.onResultsChanged,
+    this.enabled = true,
+    this.autofocus = true,
   });
   final void Function(String?)? onChanged;
   final bool enabled;
-  // final Function(List<ProductEntity>) onResultsChanged;
+  final bool autofocus;
 
   @override
   State<CustomSearchBar> createState() => _CustomSearchBarState();
 }
 
 class _CustomSearchBarState extends State<CustomSearchBar> {
-  late final TextEditingController _searchController;
-  final FocusNode _focusNode = FocusNode();
-  bool _isFocused = false;
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    _searchController = TextEditingController();
-    _focusNode.addListener(() {
-      setState(() {
-        _isFocused = _focusNode.hasFocus;
-      });
-    });
-  }
+  final _controller = TextEditingController();
 
   @override
   void dispose() {
-    // TODO: implement dispose
+    _controller.dispose();
     super.dispose();
-    _searchController.dispose();
+  }
+
+  void _onChanged(String value) {
+    widget.onChanged?.call(value);
+    context.read<SearchCubit>().searchFruits(value);
+    setState(() {}); // show/hide the clear button
+  }
+
+  void _clear() {
+    _controller.clear();
+    _onChanged('');
   }
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.pushNamed(context, '/search');
-      },
-      child: AnimatedContainer(
-        duration: Duration(milliseconds: 200),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(4),
-          boxShadow: _isFocused
-              ? [
-                  BoxShadow(
-                    color: Color(0xff000000).withValues(alpha: 0.04),
-                    blurRadius: 9,
-                    offset: Offset(0, 2),
-                    blurStyle: BlurStyle.outer,
-                  ),
-                ]
-              : [],
-        ),
-        child: TextField(
-          focusNode: _focusNode,
-          enabled: widget.enabled,
-          controller: _searchController,
-          onChanged: context.read<SearchCubit>().searchFruits,
-          decoration: InputDecoration(
-            hintText: 'ابحث عن.......',
-            contentPadding: EdgeInsets.only(
-              top: 8,
-              bottom: 7,
-            ),
-            suffixIconConstraints: BoxConstraints(
-              minHeight: 20,
-              maxHeight: 20,
-            ),
-            prefixIconConstraints: BoxConstraints(
-              minHeight: 20,
-              minWidth: 20,
-            ),
-            suffixIcon: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: SvgPicture.asset(Assets.imagesSettingIcon),
-            ),
-            prefixIcon: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 13.0),
-              child: SvgPicture.asset(Assets.imagesSearchIcon),
-            ),
-            border: OutlineInputBorder(
-              borderSide: BorderSide(
-                color: Colors.white,
-                width: 0,
+    final colors = context.colors;
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(24),
+      borderSide: BorderSide(color: colors.outlineVariant, width: 1.5),
+    );
+    return TextField(
+      controller: _controller,
+      enabled: widget.enabled,
+      autofocus: widget.autofocus,
+      textInputAction: TextInputAction.search,
+      onChanged: _onChanged,
+      // Search immediately when the keyboard's search key is pressed.
+      onSubmitted: (value) => context.read<SearchCubit>().search(value),
+      style: TextStyles.textStyle13SemiBold.copyWith(color: colors.onSurface),
+      decoration: InputDecoration(
+        hintText: S.of(context).searchHint,
+        hintStyle: TextStyles.textStyle13SemiBold
+            .copyWith(color: colors.onSurfaceVariant),
+        filled: true,
+        fillColor: colors.surface,
+        contentPadding: const EdgeInsets.symmetric(vertical: 14),
+        prefixIcon: Icon(Icons.search_rounded, color: colors.onSurfaceVariant),
+        suffixIcon: _controller.text.isEmpty
+            ? null
+            : IconButton(
+                icon: Icon(Icons.close_rounded, color: colors.onSurfaceVariant),
+                onPressed: _clear,
               ),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(
-                color: Colors.white,
-                width: 0,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide.none,
-            ),
-          ),
+        border: border,
+        enabledBorder: border,
+        disabledBorder: border,
+        focusedBorder: border.copyWith(
+          borderSide: BorderSide(color: colors.primary, width: 1.5),
         ),
       ),
     );

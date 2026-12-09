@@ -8,6 +8,7 @@ import 'package:fruits_app/features/home/presentation/views/main_view.dart';
 import 'package:fruits_app/features/home/presentation/views/products_view.dart';
 import 'package:fruits_app/features/home/presentation/views/rating_view.dart';
 import 'package:fruits_app/features/home/presentation/views/search_view.dart';
+import 'package:fruits_app/features/home/presentation/widgets/profile_view/about_us/about_us_view.dart';
 import 'package:fruits_app/features/home/presentation/widgets/profile_view/personal_user_data/personal_user_data_view.dart';
 import 'package:fruits_app/features/home/presentation/widgets/profile_view/user_favourite/user_favourite_view.dart';
 import 'package:fruits_app/features/home/presentation/widgets/profile_view/user_orders/user_orders_view.dart';
@@ -73,6 +74,8 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
               ));
     case '/orders':
       return MaterialPageRoute(builder: (_) => const UserOrdersView());
+    case '/about_us':
+      return MaterialPageRoute(builder: (_) => const AboutUsView());
     case '/payments':
       return MaterialPageRoute(builder: (_) => const UserPaymentView());
     case '/favourites':
@@ -93,9 +96,14 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
       final args = settings.arguments as Map;
       final productEntity = args['product'] as ProductEntity;
       final cartCubit = args['cartCubit'] as CartCubit;
+      // Optional: enables the favourite button on the details screen.
+      final productsCubit = args['productsCubit'] as ProductsCubit?;
       return MaterialPageRoute(
-        builder: (_) => BlocProvider.value(
-          value: cartCubit,
+        builder: (_) => MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: cartCubit),
+            if (productsCubit != null) BlocProvider.value(value: productsCubit),
+          ],
           child: ProductDetailsView(productEntity: productEntity),
         ),
       );

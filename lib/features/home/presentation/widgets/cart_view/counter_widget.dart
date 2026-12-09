@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fruits_app/features/home/domain/entities/cart_item_entity.dart';
+import 'package:fruits_app/core/utils/app_theme.dart';
 import 'package:fruits_app/features/home/presentation/cubits/cart_cubit/cart_cubit.dart';
+import 'package:fruits_app/generated/l10n.dart';
+
 import '../../../../../core/entities/product_entity.dart';
 import '../../../../../core/utils/text_styles.dart';
-import 'counter_icon.dart';
 
+/// "Add to cart" button, or a − count + stepper once the product is in the
+/// cart.
 class CounterWidget extends StatelessWidget {
   final ProductEntity product;
 
@@ -14,46 +17,77 @@ class CounterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cartCubit = context.watch<CartCubit>();
-    final cartItem = cartCubit.cartEntity.cartItems.firstWhere(
-      (item) => item.productEntity.code == product.code,
-      orElse: () => CartItemEntity(productEntity: product, count: 0),
-    );
+    final colors = context.colors;
+    final count = cartCubit.cartEntity.findCartItem(product)?.count ?? 0;
 
-    if (cartItem.count == 0) {
-      return ElevatedButton(
-        onPressed: () {
-          cartCubit.addProductToCart(product);
-        },
-        child: Text("إضف إلي السله"),
+    if (count == 0) {
+      return FilledButton(
+        onPressed: () => cartCubit.addProductToCart(product),
+        child: Text(S.of(context).addToCart),
       );
     }
 
-    return SizedBox(
-      width: 120,
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(20),
+      ),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          CounterIcon(
-            backgroundColor: const Color(0xff1B5E37),
-            onTap: () {
-              cartCubit.increaseProductCount(product);
-            },
-            icon: const Icon(Icons.add, color: Colors.white),
+          _StepButton(
+            icon: Icons.remove_rounded,
+            background: colors.surface,
+            foreground: colors.onSurface,
+            onTap: () => cartCubit.decreaseProductCount(product),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          SizedBox(
+            width: 34,
             child: Text(
-              '${cartItem.count}',
+              '$count',
+              textAlign: TextAlign.center,
               style: TextStyles.textStyle16Bold,
             ),
           ),
-          CounterIcon(
-            backgroundColor: const Color(0xffF3F5F7),
-            onTap: () {
-              cartCubit.decreaseProductCount(product);
-            },
-            icon: const Icon(Icons.remove, color: Color(0xff979899)),
+          _StepButton(
+            icon: Icons.add_rounded,
+            background: colors.primary,
+            foreground: colors.onPrimary,
+            onTap: () => cartCubit.increaseProductCount(product),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _StepButton extends StatelessWidget {
+  const _StepButton({
+    required this.icon,
+    required this.background,
+    required this.foreground,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color background;
+  final Color foreground;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: background,
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 30,
+          height: 30,
+          child: Icon(icon, size: 18, color: foreground),
+        ),
       ),
     );
   }

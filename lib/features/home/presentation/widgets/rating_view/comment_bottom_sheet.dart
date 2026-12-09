@@ -28,7 +28,7 @@ class _CommentBottomSheetState extends State<CommentBottomSheet> {
         child: Form(
           key: _formKey,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            padding: const EdgeInsets.symmetric(horizontal: 4.0),
             child: SizedBox(
               height: MediaQuery.of(context).size.height * 0.6,
               width: double.infinity,
@@ -36,23 +36,26 @@ class _CommentBottomSheetState extends State<CommentBottomSheet> {
                 children: [
                   SizedBox(height: 30),
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Column(
-                        children: [
-                          SizedBox(
-                            width: 120,
-                            height: 80,
-                            child:
-                                Image.network(widget.productEntity.imageUrl!),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            widget.productEntity.name,
-                            style: TextStyles.textStyle16SemiBold,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: 30),
+                      // Column(
+                      //   children: [
+                      //     // SizedBox(
+                      //     //   width: 40,
+                      //     //   height: 50,
+                      //     //   child: Image.network(
+                      //     //     widget.productEntity.imageUrl!,
+                      //     //     fit: BoxFit.cover,
+                      //     //   ),
+                      //     // ),
+                      //     const SizedBox(height: 8),
+                      //     // Text(
+                      //     //   widget.productEntity.name,
+                      //     //   style: TextStyles.textStyle13Bold,
+                      //     // ),
+                      //   ],
+                      // ),
+                      // const SizedBox(width: 30),
                       AnimatedRatingStars(
                         initialRating: rating,
                         onChanged: (value) {

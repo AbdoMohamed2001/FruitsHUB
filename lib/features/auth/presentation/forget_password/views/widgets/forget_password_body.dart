@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:fruits_app/core/utils/constants.dart';
 import 'package:fruits_app/core/utils/text_styles.dart';
 import 'package:fruits_app/core/utils/widgets/custom_button.dart';
 import 'package:fruits_app/core/utils/widgets/default_form_field.dart';
-import 'package:go_router/go_router.dart';
 
 class ForgetPasswordBody extends StatelessWidget {
   const ForgetPasswordBody({super.key});
@@ -16,7 +16,7 @@ class ForgetPasswordBody extends StatelessWidget {
         children: [
           SizedBox(height: 24),
           Text(
-            'لا تقلق ، ما عليك سوى كتابة رقم هاتفك وسنرسل رمز التحقق.',
+            S.of(context).forgotPasswordDescription,
             style: TextStyles.textStyle16SemiBold.copyWith(
               color: Color(0xff616A6B),
             ),
@@ -24,16 +24,16 @@ class ForgetPasswordBody extends StatelessWidget {
           SizedBox(height: 31),
           DefaultFormField(
             onSaved: (value) {},
-            hintText: 'أدخل رقم هاتفك المحمول',
+            hintText: S.of(context).enterPhoneNumber,
             textInputType: TextInputType.phone,
             containsSuffix: false,
           ),
           SizedBox(height: 31),
           CustomButton(
               onPressed: () {
-                context.push('/check');
+                Navigator.pushNamed(context, '/check');
               },
-              text: 'نسيت كلمة المرور'),
+              text: S.of(context).forgotPassword),
         ],
       ),
     );

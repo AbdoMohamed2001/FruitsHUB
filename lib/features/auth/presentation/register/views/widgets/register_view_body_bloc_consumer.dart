@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/utils/app_colors.dart';
 import 'package:fruits_app/core/utils/functions/build_error_bar.dart';
 import 'package:fruits_app/features/auth/presentation/register/views/widgets/register_view_body.dart';
-import 'package:go_router/go_router.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 import '../../../manger/cubits/register_cubit/register_user_cubit.dart';
@@ -18,9 +17,9 @@ class RegisterViewBodyBlocConsumer extends StatelessWidget {
     return BlocConsumer<RegisterUserCubit, RegisterUserState>(
       listener: (context, state) {
         if (state is RegisterUserFailure) {
-          showSnackBar(context, state.failMessage);
+          showSnackBar(context, state.failMessage, type: AppSnackBarType.error);
         } else if (state is RegisterUserSuccess) {
-          context.go('/home');
+          Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
         }
       },
       builder: (context, state) {

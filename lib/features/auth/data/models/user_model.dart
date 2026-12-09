@@ -13,7 +13,7 @@ class UserModel extends UserEntity {
         name: user.displayName ?? '',
         email: user.email ?? '',
         imageUrl: user.photoURL ??
-            'https://ouurzampyyfbmhtgnvai.supabase.co/storage/v1/object/public/fruits-images/images/avatar.png',
+            'https://qcosuokluolebpyqjqgu.supabase.co/storage/v1/object/public/fruits-images/images/avatar.png',
       );
 
   factory UserModel.fromFireStore(Map<String, dynamic> data) => UserModel(

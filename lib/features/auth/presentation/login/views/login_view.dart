@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/services/get_it_services_locator.dart';
 import 'package:fruits_app/core/utils/app_colors.dart';
@@ -18,12 +19,13 @@ class LoginView extends StatelessWidget {
       create: (context) => LoginCubit(getIt<AuthRepo>()),
       child: Scaffold(
         appBar: CustomAppBar(
-          title: 'تسجيل دخول',
+          title: S.of(context).login,
         ),
         body: BlocConsumer<LoginCubit, LoginState>(
           listener: (context, state) {
             if (state is LoginFailure) {
-              showSnackBar(context, state.failMessage);
+              showSnackBar(context, state.failMessage,
+                  type: AppSnackBarType.error);
             } else if (state is LoginSuccess) {
               Navigator.pushReplacementNamed(context, '/home');
             }

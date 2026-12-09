@@ -1,9 +1,11 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fruits_app/features/home/presentation/widgets/best_selling_grid_view_builder.dart';
+import 'package:flutter/material.dart';
 
-import '../../../../../../core/cubits/products_cubit/products_cubit.dart';
+import '../../../../../../core/entities/product_entity.dart';
 import '../../../../../../core/utils/functions/stream_user_favourite.dart';
+import '../../../../../../core/utils/widgets/empty_state_view.dart';
+import '../../../../../../generated/l10n.dart';
+import 'favourites_grid.dart';
+import 'favourites_loading_grid.dart';
 
 class UserFavouriteViewViewBody extends StatefulWidget {
   const UserFavouriteViewViewBody({super.key});
@@ -14,24 +16,32 @@ class UserFavouriteViewViewBody extends StatefulWidget {
 }
 
 class _UserFavouriteViewViewBodyState extends State<UserFavouriteViewViewBody> {
-  @override
-  void initState() {
-    super.initState();
-    context.read<ProductsCubit>().getUserFavouriteProducts();
-  }
+  // Created once so rebuilds don't restart the Firestore listener.
+  late final Stream<List<ProductEntity>> _favourites = streamUserFavourites();
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        StreamBuilder<Object>(
-            stream: null,
-            builder: (context, snapshot) {
-              return BestSellingGridViewBuilder(
-                stream: streamUserFavourites(),
-              );
-            }),
-      ],
+    return StreamBuilder<List<ProductEntity>>(
+      stream: _favourites,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return EmptyStateView(
+            icon: Icons.wifi_off_rounded,
+            title: S.of(context).somethingWentWrong,
+          );
+        }
+        if (!snapshot.hasData) return const FavouritesLoadingGrid();
+
+        final products = snapshot.data!;
+        if (products.isEmpty) {
+          return EmptyStateView(
+            icon: Icons.favorite_border_rounded,
+            title: S.of(context).noFavourites,
+            subtitle: S.of(context).noFavouritesHint,
+          );
+        }
+        return FavouritesGrid(products: products);
+      },
     );
   }
 }

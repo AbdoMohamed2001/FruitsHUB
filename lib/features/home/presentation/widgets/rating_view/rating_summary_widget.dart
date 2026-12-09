@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 
 import '../../../../../core/entities/product_entity.dart';
 import '../../../../../core/utils/text_styles.dart';
@@ -20,14 +21,14 @@ class RatingSummaryWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${productEntity.reviews.length} مراجعة ',
+          S.of(context).reviewsCount(productEntity.reviews.length),
           style: TextStyles.textStyle13Bold,
         ),
         SizedBox(height: 5),
         Align(
           alignment: Alignment.center,
           child: Text(
-            'الملخص',
+            S.of(context).summary,
             style: TextStyles.textStyle16SemiBold
                 .copyWith(color: Color(0xff0C0D0D)),
           ),
@@ -114,7 +115,7 @@ class RatingSummaryWidget extends StatelessWidget {
                   ),
                   SizedBox(height: 4),
                   Text(
-                    "موصى بها",
+                    S.of(context).recommended,
                     style: TextStyles.textStyle13Regular
                         .copyWith(height: 160 / 100),
                   ),

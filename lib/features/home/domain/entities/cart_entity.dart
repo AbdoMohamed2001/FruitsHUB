@@ -5,6 +5,7 @@ class CartEntity {
   final List<CartItemEntity> cartItems;
 
   CartEntity({required this.cartItems});
+
   num calcTotalPrice() {
     num totalPrice = 0;
     for (var cartItem in cartItems) {
@@ -12,6 +13,9 @@ class CartEntity {
     }
     return totalPrice;
   }
+
+  /// Total number of pieces in the cart (sum of all quantities).
+  num get totalCount => cartItems.fold<num>(0, (sum, item) => sum + item.count);
 
   addCartItemEntity(CartItemEntity cartItemEntity) {
     cartItems.add(cartItemEntity);
@@ -21,23 +25,21 @@ class CartEntity {
     cartItems.remove(cartItemEntity);
   }
 
-  bool isProductExistInCart(ProductEntity productEntity) {
-    for (var cartItem in cartItems) {
-      if (cartItem.productEntity.code == productEntity.code) {
-        return true;
-      } else {
-        return false;
-      }
-    }
-    return false;
-  }
-
-  CartItemEntity getCartItemEntity(ProductEntity productEntity) {
-    for (var cartItem in cartItems) {
-      if (cartItem.productEntity.code == productEntity.code) {
+  /// The cart line for [productEntity], or null if it isn't in the cart.
+  CartItemEntity? findCartItem(ProductEntity productEntity) {
+    for (final cartItem in cartItems) {
+      if (cartItem.productEntity.uniqueId == productEntity.uniqueId) {
         return cartItem;
       }
     }
-    return CartItemEntity(productEntity: productEntity, count: 1);
+    return null;
   }
+
+  bool isProductExistInCart(ProductEntity productEntity) =>
+      findCartItem(productEntity) != null;
+
+  /// The existing cart line, or a new one with count 1 (not yet added).
+  CartItemEntity getCartItemEntity(ProductEntity productEntity) =>
+      findCartItem(productEntity) ??
+      CartItemEntity(productEntity: productEntity, count: 1);
 }

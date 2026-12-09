@@ -39,6 +39,7 @@ dependencies:
   flutter_svg: ^2.0.17
   flutter_localizations:
     sdk: flutter
+  intl: any
   dots_indicator: ^4.0.1
   google_fonts: ^6.2.1
   shared_preferences: ^2.5.3
@@ -60,6 +61,9 @@ dependencies:
   animated_rating_stars: ^1.0.1
   roundcheckbox: ^2.0.5
   device_preview: ^1.2.0
+  flutter_native_splash: ^2.4.6
+  image_picker: ^1.2.1
+  path_provider: ^2.1.5
 
 dev_dependencies:
   flutter_test:
@@ -88,6 +92,9 @@ flutter:
     - assets/images/
     - assets/images/icons/outlined/
     - assets/images/icons/bold/
+    # TODO: temporary — remove after products have been seeded to Firestore.
+    - assets/seed/products.json
+    - assets/seed/shopee_top_sales.json
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -119,7 +126,28 @@ flutter:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/images/icon.png"
+  image_path: "assets/images/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/app_icon_foreground.png"
+  remove_alpha_ios: true
   min_sdk_android: 21 # android min sdk min:16, default 21
 flutter_intl:
   enabled: true
+
+# Native launch screen. Regenerate with: dart run flutter_native_splash:create
+# The logo images are 4x resolution (720px wide -> 180dp on screen), and the
+# in-app splash draws the logo at the same 180dp so there's no jump.
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/images/splash_logo_light_lg.png
+  color_dark: "#0E0E11"
+  image_dark: assets/images/splash_logo_dark_lg.png
+  android_12:
+    color: "#FFFFFF"
+    image: assets/images/splash_android12.png
+    color_dark: "#0E0E11"
+    image_dark: assets/images/splash_android12_dark.png
+  android: true
+  ios: true
+  web: false
+  fullscreen: false

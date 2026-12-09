@@ -1,67 +1,56 @@
 import 'package:flutter/material.dart';
-import 'package:fruits_app/core/utils/app_colors.dart';
 import 'package:fruits_app/core/utils/text_styles.dart';
+import 'package:fruits_app/generated/l10n.dart';
 
+import '../app_theme.dart';
+
+/// App text field. The look comes from the theme (`inputDecorationTheme`).
 class CustomTextField extends StatelessWidget {
   const CustomTextField({
     super.key,
-    required this.hintText,
+    this.hintText,
+    this.labelText,
+    this.initialValue,
     this.textInputType = TextInputType.text,
     this.onSaved,
     this.onChanged,
     this.suffixIcon,
+    this.prefixIcon,
+    this.isRequired = true,
+    this.enabled = true,
   });
 
-  final String hintText;
+  final String? hintText;
+  final String? labelText;
+  final String? initialValue;
   final TextInputType textInputType;
   final void Function(String?)? onSaved;
   final void Function(String?)? onChanged;
   final Widget? suffixIcon;
+  final IconData? prefixIcon;
+  final bool isRequired;
+  final bool enabled;
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      initialValue: initialValue,
+      enabled: enabled,
       onSaved: onSaved,
       onChanged: onChanged,
       validator: (value) {
-        if (value == null || value.isEmpty) {
-          return 'هذا الحقل مطلوب';
+        if (isRequired && (value == null || value.trim().isEmpty)) {
+          return S.of(context).fieldRequired;
         }
         return null;
       },
-      style: TextStyles.textStyle16SemiBold.copyWith(
-        decoration: TextDecoration.none,
-        decorationThickness: 0,
-      ),
+      style: TextStyles.textStyle16SemiBold
+          .copyWith(color: context.colors.onSurface),
       keyboardType: textInputType,
-      obscuringCharacter: '●',
       decoration: InputDecoration(
-        contentPadding:
-            EdgeInsets.only(right: 20, left: 20, top: 15, bottom: 17),
-        fillColor: Color(0xffF9FAFA),
         hintText: hintText,
-        hintStyle: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.bold,
-          color: Color(0xff949D9E),
-        ),
-        filled: true,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(width: 1, color: Color(0xffE6E9EA)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(width: 1, color: Color(0xffE6E9EA)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(width: 1, color: Color(0xffE6E9EA)),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(4),
-          borderSide: BorderSide(width: 1, color: AppColors.kPrimary),
-        ),
-        errorStyle: TextStyles.textStyle13Regular,
+        labelText: labelText,
+        prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: 20),
         suffixIcon: suffixIcon,
       ),
     );

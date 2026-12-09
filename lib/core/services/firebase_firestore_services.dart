@@ -63,6 +63,12 @@ class FireStoreServices extends DatabaseServices {
             var whereField = query['where'];
             data = data.where(whereField, isEqualTo: true);
           }
+          // Equality filter on any value, e.g.
+          // {'whereField': 'category', 'isEqualTo': 'jubah'}
+          if (query['whereField'] != null) {
+            data =
+                data.where(query['whereField'], isEqualTo: query['isEqualTo']);
+          }
         }
         QuerySnapshot<Map<String, dynamic>> result = await data.get();
         dataList = result.docs.map((e) => e.data()).toList();

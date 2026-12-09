@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:fruits_app/core/entities/product_entity.dart';
 import 'package:fruits_app/core/utils/functions/getCachedUserData.dart';
 import '../../../../../core/utils/app_colors.dart';
@@ -42,7 +43,7 @@ class CommentTextField extends StatelessWidget {
             contentPadding:
                 EdgeInsets.only(right: 15, left: 15, top: 15, bottom: 15),
             fillColor: Colors.white,
-            hintText: 'اكتب المراجعة..',
+            hintText: S.of(context).writeReviewHint,
             hintStyle: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.bold,

@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:fruits_app/core/utils/constants.dart';
 import 'package:fruits_app/core/utils/text_styles.dart';
 import 'package:fruits_app/core/utils/widgets/custom_button.dart';
@@ -15,25 +16,25 @@ class NewPasswordBody extends StatelessWidget {
         children: <Widget>[
           SizedBox(height: 24),
           Text(
-            'قم بإنشاء كلمة مرور جديدة لتسجيل الدخول',
+            S.of(context).createNewPasswordDescription,
             style: TextStyles.textStyle16SemiBold,
           ),
           SizedBox(height: 34),
           DefaultFormField(
             onSaved: (value) {},
-            hintText: 'كلمة المرور',
+            hintText: S.of(context).password,
             textInputType: TextInputType.visiblePassword,
             containsSuffix: true,
           ),
           SizedBox(height: 24),
           DefaultFormField(
             onSaved: (value) {},
-            hintText: 'قم بتأكيد كلمىة المرور',
+            hintText: S.of(context).confirmPassword,
             textInputType: TextInputType.visiblePassword,
             containsSuffix: true,
           ),
           SizedBox(height: 24),
-          CustomButton(onPressed: () {}, text: 'إنشاء كلمة مرور جديدة')
+          CustomButton(onPressed: () {}, text: S.of(context).createNewPassword)
         ],
       ),
     );

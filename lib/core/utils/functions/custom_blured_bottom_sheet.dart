@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:fruits_app/core/utils/text_styles.dart';
 import 'package:fruits_app/core/utils/widgets/custom_button.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:roundcheckbox/roundcheckbox.dart';
 
 void showBlurredBottomSheet(BuildContext context) {
@@ -51,26 +52,27 @@ void showBlurredBottomSheet(BuildContext context) {
                       ),
                       SizedBox(height: deviceHeight * 0.029),
                       Text(
-                        "ترتيب حسب :",
+                        S.of(context).sortBy,
                         style: TextStyles.textStyle19Bold,
                       ),
                       SizedBox(height: deviceHeight * 0.016),
                       CustomRoundCheckBox(
                         isChecked: (value) {},
-                        text: 'السعر ( الأقل الي الأعلي )',
+                        text: S.of(context).priceLowToHigh,
                       ),
                       const SizedBox(height: 16),
                       CustomRoundCheckBox(
                         isChecked: (value) {},
-                        text: 'السعر ( الأعلي الي الأقل )',
+                        text: S.of(context).priceHighToLow,
                       ),
                       SizedBox(height: deviceHeight * 0.018),
                       CustomRoundCheckBox(
                         isChecked: (value) {},
-                        text: 'الأبجديه',
+                        text: S.of(context).alphabetical,
                       ),
                       SizedBox(height: deviceHeight * 0.018),
-                      CustomButton(onPressed: () {}, text: 'تصفيه'),
+                      CustomButton(
+                          onPressed: () {}, text: S.of(context).filter),
                     ],
                   ),
                 ),

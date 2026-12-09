@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/utils/app_colors.dart';
 import 'package:fruits_app/core/utils/constants.dart';
@@ -8,7 +9,6 @@ import 'package:fruits_app/core/utils/widgets/custom_button.dart';
 import 'package:fruits_app/core/utils/widgets/default_form_field.dart';
 import 'package:fruits_app/features/auth/presentation/register/views/widgets/passwordFormField.dart';
 import 'package:fruits_app/features/auth/presentation/register/views/widgets/terms_widget.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../manger/cubits/register_cubit/register_user_cubit.dart';
 
@@ -42,7 +42,7 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
               onSaved: (value) {
                 name = value!;
               },
-              hintText: 'الاسم كامل',
+              hintText: S.of(context).fullName,
               textInputType: TextInputType.text,
               containsSuffix: false,
             ),
@@ -52,7 +52,7 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
               onSaved: (value) {
                 email = value!;
               },
-              hintText: 'البريد الإلكتروني',
+              hintText: S.of(context).email,
               textInputType: TextInputType.emailAddress,
               containsSuffix: false,
             ),
@@ -62,7 +62,7 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
               onSaved: (value) {
                 password = value!;
               },
-              hintText: 'كلمة المرور',
+              hintText: S.of(context).password,
               textInputType: TextInputType.emailAddress,
               containsSuffix: true,
             ),
@@ -88,7 +88,8 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
                               'https://ouurzampyyfbmhtgnvai.supabase.co/storage/v1/object/public/fruits-images/images/avatar.png',
                         );
                   } else {
-                    showSnackBar(context, 'يجب عليك قبول الشروط والأحكام');
+                    showSnackBar(context, S.of(context).mustAcceptTerms,
+                        type: AppSnackBarType.error);
                   }
                 } else {
                   setState(() {
@@ -97,24 +98,24 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
                 }
                 return;
               },
-              text: 'إنشاء حساب جديد',
+              text: S.of(context).createNewAccount,
             ),
             SizedBox(height: 26),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'تمتلك حساب بالفعل؟',
+                  S.of(context).alreadyHaveAccount,
                   style: TextStyles.textStyle16SemiBold.copyWith(
                     color: Color(0xff949D9E),
                   ),
                 ),
                 GestureDetector(
                   onTap: () {
-                    context.pop();
+                    Navigator.pop(context);
                   },
                   child: Text(
-                    ' تسجيل دخول',
+                    ' ${S.of(context).login}',
                     style: TextStyles.textStyle16SemiBold.copyWith(
                       color: AppColors.kPrimary,
                     ),

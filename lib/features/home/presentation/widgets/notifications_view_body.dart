@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
+import 'package:fruits_app/core/utils/app_theme.dart';
 import 'package:fruits_app/core/utils/constants.dart';
 import 'package:fruits_app/core/utils/widgets/arrow_back_widget.dart';
 import 'package:fruits_app/core/utils/widgets/default_icon.dart';
@@ -21,19 +23,19 @@ class NotificationViewBody extends StatelessWidget {
             children: [
               ArrowBackWidget(),
               Text(
-                'الاشعارات',
+                S.of(context).notifications,
                 style: TextStyles.textStyle19Bold,
               ),
               DefaultIcon(
                   icon: Icon(
                 Icons.notifications_outlined,
-                color: Color(0xff1B5E37),
+                color: context.colors.primary,
               )),
             ],
           ),
           SizedBox(height: 20),
           NotificationType(
-            text: 'جديد',
+            text: S.of(context).newLabel,
           ),
           SizedBox(height: 16),
           //new notifications
@@ -43,7 +45,7 @@ class NotificationViewBody extends StatelessWidget {
           ),
           SizedBox(height: 11),
           NotificationType(
-            text: 'في وقت سابق',
+            text: S.of(context).earlier,
           ),
           SizedBox(height: 16),
           Expanded(
@@ -72,17 +74,17 @@ class NotificationType extends StatelessWidget {
         ),
         SizedBox(width: 6),
         CircleAvatar(
-          backgroundColor: Color(0xffEBF9F1),
+          backgroundColor: context.colors.surface,
           radius: 14,
           child: Text(
             '2',
-            style:
-                TextStyles.textStyle13Bold.copyWith(color: Color(0xff1B5E37)),
+            style: TextStyles.textStyle13Bold
+                .copyWith(color: context.colors.primary),
           ),
         ),
         Spacer(),
         Text(
-          'تحديد الكل مقروء',
+          S.of(context).markAllAsRead,
           style:
               TextStyles.textStyle13Regular.copyWith(color: Color(0xff949D9E)),
         ),
@@ -116,13 +118,13 @@ class NotificationItem extends StatelessWidget {
           SizedBox(width: 13),
           Expanded(
             child: Text(
-              'خصم 50% علي اسعار الفواكه بمناسبه العيد',
+              S.of(context).sampleNotification,
               style: TextStyles.textStyle16SemiBold,
             ),
           ),
           SizedBox(width: 13),
           Text(
-            '9 صباحا',
+            S.of(context).sampleNotificationTime,
             style: TextStyles.textStyle13Regular.copyWith(
               color: Color(0xff949D9E),
             ),

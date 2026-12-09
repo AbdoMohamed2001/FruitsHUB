@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/generated/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruits_app/core/entities/product_entity.dart';
 import 'package:fruits_app/core/models/review_model.dart';
@@ -33,11 +34,12 @@ class _CommentFieldState extends State<CommentField> {
     return BlocListener<RatingCubit, RatingState>(
       listener: (context, state) {
         if (state is RatingAddedSuccess) {
-          showSnackBar(context, 'تم إضافة المراجعة بنجاح');
+          showSnackBar(context, S.of(context).reviewAddedSuccessfully,
+              type: AppSnackBarType.success);
           Navigator.pop(context);
         }
         if (state is RatingAddedFailure) {
-          showSnackBar(context, state.message);
+          showSnackBar(context, state.message, type: AppSnackBarType.error);
         }
       },
       child: Container(
@@ -63,7 +65,7 @@ class _CommentFieldState extends State<CommentField> {
                 value == '' ||
                 value == ' ' ||
                 value == '  ') {
-              return 'من فضلك اكتب تعليقك';
+              return S.of(context).pleaseWriteComment;
             }
             return null;
           },
@@ -71,7 +73,7 @@ class _CommentFieldState extends State<CommentField> {
             contentPadding:
                 EdgeInsets.only(right: 15, left: 15, top: 15, bottom: 15),
             fillColor: Colors.white,
-            hintText: 'اكتب المراجعة..',
+            hintText: S.of(context).writeReviewHint,
             hintStyle: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.bold,
