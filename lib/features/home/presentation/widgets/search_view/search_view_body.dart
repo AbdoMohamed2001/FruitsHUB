@@ -1,15 +1,47 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fruits_app/core/utils/text_styles.dart';
 import 'package:fruits_app/core/utils/widgets/custom_search_bar.dart';
 import 'package:fruits_app/features/home/presentation/widgets/best_selling_grid_view.dart';
 import 'package:fruits_app/generated/l10n.dart';
 
-import '../../../../../core/utils/app_theme.dart';
+import '../../cubits/recent_searches_cubit/recent_searches_cubit.dart';
 import '../../cubits/search_cubit/search_cubit.dart';
+import 'recent_searches_section.dart';
+import 'search_message.dart';
 
-class SearchViewBody extends StatelessWidget {
+/// Search box, then: recent searches (empty box), results, or a message.
+class SearchViewBody extends StatefulWidget {
   const SearchViewBody({super.key});
+
+  @override
+  State<SearchViewBody> createState() => _SearchViewBodyState();
+}
+
+class _SearchViewBodyState extends State<SearchViewBody> {
+  final _controller = TextEditingController();
+  late final _search = context.read<SearchCubit>();
+  late final _recent = context.read<RecentSearchesCubit>();
+
+  @override
+  void dispose() {
+    // Leaving after a search that found something counts as a real search.
+    final query = _controller.text.trim();
+    if (query.isNotEmpty && _search.searchResults.isNotEmpty) {
+      _recent.add(query);
+    }
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _searchFor(String query) {
+    _controller.value = TextEditingValue(
+      text: query,
+      selection: TextSelection.collapsed(offset: query.length),
+    );
+    _search.search(query);
+    _recent.add(query);
+    FocusScope.of(context).unfocus();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -17,19 +49,21 @@ class SearchViewBody extends StatelessWidget {
       // Hide the keyboard when the user scrolls the results.
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
-        const SliverToBoxAdapter(
+        SliverToBoxAdapter(
           child: Padding(
-            padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
-            child: CustomSearchBar(),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: CustomSearchBar(
+              controller: _controller,
+              onSubmitted: _recent.add,
+            ),
           ),
         ),
         BlocBuilder<SearchCubit, SearchState>(
           builder: (context, state) {
+            final s = S.of(context);
             return switch (state) {
-              SearchInitial() => _Message(
-                  icon: Icons.search_rounded,
-                  title: S.of(context).search,
-                  subtitle: S.of(context).searchHint,
+              SearchInitial() => SliverToBoxAdapter(
+                  child: RecentSearchesSection(onSelected: _searchFor),
                 ),
               SearchLoading() => const SliverToBoxAdapter(
                   child: Padding(
@@ -37,14 +71,16 @@ class SearchViewBody extends StatelessWidget {
                     child: Center(child: CircularProgressIndicator()),
                   ),
                 ),
-              SearchFailure(:final message) => _Message(
-                  icon: Icons.wifi_off_rounded,
-                  title: message,
+              SearchFailure(:final message) => SliverToBoxAdapter(
+                  child: SearchMessage(title: message, showCross: true),
                 ),
-              SearchSuccess(:final products) when products.isEmpty => _Message(
-                  icon: Icons.search_off_rounded,
-                  title: S.of(context).noSearchResults,
-                  subtitle: S.of(context).infoNotAvailable,
+              SearchSuccess(:final products) when products.isEmpty =>
+                SliverToBoxAdapter(
+                  child: SearchMessage(
+                    title: s.noSearchResults,
+                    subtitle: s.infoNotAvailable,
+                    showCross: true,
+                  ),
                 ),
               SearchSuccess(:final products) => SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
@@ -54,52 +90,6 @@ class SearchViewBody extends StatelessWidget {
           },
         ),
       ],
-    );
-  }
-}
-
-class _Message extends StatelessWidget {
-  const _Message({required this.icon, required this.title, this.subtitle});
-
-  final IconData icon;
-  final String title;
-  final String? subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(32, 60, 32, 24),
-        child: Column(
-          children: [
-            Container(
-              width: 84,
-              height: 84,
-              decoration: BoxDecoration(
-                color: colors.surface,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 38, color: colors.onSurfaceVariant),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: TextStyles.textStyle16Bold,
-            ),
-            if (subtitle != null) ...[
-              const SizedBox(height: 6),
-              Text(
-                subtitle!,
-                textAlign: TextAlign.center,
-                style: TextStyles.textStyle13SemiBold
-                    .copyWith(color: colors.onSurfaceVariant, height: 1.6),
-              ),
-            ],
-          ],
-        ),
-      ),
     );
   }
 }

@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/entities/product_entity.dart';
 import '../../../../../core/repos/products_repos/product_repo.dart';
 import '../../../../../generated/l10n.dart';
-import '../../../domain/entities/category_entity.dart';
+import '../categories_cubit/categories_cubit.dart';
 
 part 'discover_state.dart';
 
@@ -13,13 +13,19 @@ part 'discover_state.dart';
 /// one row per category) from the cached product list, so the whole screen
 /// costs a single Firestore read that search and favourites already share.
 class DiscoverCubit extends Cubit<DiscoverState> {
-  DiscoverCubit(this.productRepo) : super(const DiscoverLoading());
+  DiscoverCubit(this.productRepo, this.categoriesCubit)
+      : super(const DiscoverLoading());
 
   final ProductRepo productRepo;
+  final CategoriesCubit categoriesCubit;
 
   Future<void> load() async {
     emit(const DiscoverLoading());
-    final result = await productRepo.getProducts();
+    // Both run at the same time; categories are usually cached already
+    // (loaded during the splash).
+    final productsFuture = productRepo.getProducts();
+    await categoriesCubit.load();
+    final result = await productsFuture;
     if (isClosed) return;
     result.fold(
       (failure) => emit(DiscoverFailure(failure.message)),
@@ -49,7 +55,7 @@ class DiscoverCubit extends Cubit<DiscoverState> {
         products: (products.where((p) => p.hasDiscount).toList()
           ..sort((a, b) => b.discount.compareTo(a.discount))),
       ),
-      for (final category in CategoryEntity.values.where((c) => !c.isAll))
+      for (final category in categoriesCubit.real)
         DiscoverSection(
           // Category labels read S.current, which is up to date by the
           // time the row rebuilds for the new locale.

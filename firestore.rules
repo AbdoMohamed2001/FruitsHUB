@@ -1,0 +1,71 @@
+rules_version = '2';
+
+// Firestore rules for the Mawlana app.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // ── Products: anyone can browse ──────────────────────────────────────
+    match /products/{productId} {
+      allow read: if true;
+
+      // The app may only update the rating summary (written together with a
+      // review). Everything else is managed in the Firebase console.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['avgRating', 'ratingCount']);
+      allow create, delete: if false;
+
+      // Reviews: one per user, stored under the user's id.
+      match /reviews/{userId} {
+        allow read: if true;
+        allow create, update: if isOwner(userId)
+          && request.resource.data.userId == userId
+          && request.resource.data.rating is int
+          && request.resource.data.rating >= 1
+          && request.resource.data.rating <= 5
+          && request.resource.data.comment is string
+          && request.resource.data.comment.size() <= 500;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // ── Categories: read-only for the app (edit them in the console) ─────
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ── Users: each user can only see and change their own data ──────────
+    match /users/{userId} {
+      allow read, create, update: if isOwner(userId);
+      allow delete: if false;
+
+      match /favouriteProducts/{productId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /orders/{orderId} {
+        allow read: if isOwner(userId);
+        // New orders always start as "placed"; only the shop changes the
+        // status later (console / admin), so customers can't edit orders.
+        allow create: if isOwner(userId)
+          && request.resource.data.status == 'placed'
+          && request.resource.data.orderId == orderId;
+        allow update, delete: if false;
+      }
+    }
+
+    // Anything not listed above is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

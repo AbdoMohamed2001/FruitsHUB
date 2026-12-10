@@ -63,6 +63,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Produk ditambah ke kegemaran",
     ),
     "address": MessageLookupByLibrary.simpleMessage("Alamat"),
+    "addressDetails": MessageLookupByLibrary.simpleMessage(
+      "Tingkat, no. rumah...",
+    ),
     "alphabetical": MessageLookupByLibrary.simpleMessage("Mengikut abjad"),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Sudah mempunyai akaun?",
@@ -109,13 +112,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "Pilih dari galeri",
     ),
+    "choosePaymentHint": MessageLookupByLibrary.simpleMessage(
+      "Pilih kaedah pembayaran yang sesuai untuk anda",
+    ),
+    "choosePaymentMethod": MessageLookupByLibrary.simpleMessage(
+      "Pilih kaedah pembayaran:",
+    ),
     "chooseRatingFirst": MessageLookupByLibrary.simpleMessage(
       "Sila pilih penilaian",
     ),
+    "city": MessageLookupByLibrary.simpleMessage("Bandar"),
+    "clearAll": MessageLookupByLibrary.simpleMessage("Kosongkan semua"),
+    "codSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Bayar apabila pesanan anda tiba",
+    ),
     "color": MessageLookupByLibrary.simpleMessage("Warna"),
+    "comingSoon": MessageLookupByLibrary.simpleMessage(
+      "Akan datang. Sila pilih kad atau bayar semasa penghantaran.",
+    ),
+    "confirmAndContinue": MessageLookupByLibrary.simpleMessage(
+      "Sahkan & teruskan",
+    ),
     "confirmNewPassword": MessageLookupByLibrary.simpleMessage(
       "Sahkan kata laluan baharu",
     ),
+    "confirmOrder": MessageLookupByLibrary.simpleMessage("Sahkan pesanan"),
     "confirmPassword": MessageLookupByLibrary.simpleMessage(
       "Sahkan kata laluan",
     ),
@@ -136,6 +157,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "currentPasswordIncorrect": MessageLookupByLibrary.simpleMessage(
       "Kata laluan semasa tidak betul",
     ),
+    "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Mod gelap"),
     "date": MessageLookupByLibrary.simpleMessage("Tarikh: "),
     "defaultLabel": MessageLookupByLibrary.simpleMessage("Lalai"),
@@ -146,10 +168,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "eWallet": MessageLookupByLibrary.simpleMessage("E-dompet"),
     "earlier": MessageLookupByLibrary.simpleMessage("Sebelum ini"),
+    "edit": MessageLookupByLibrary.simpleMessage("Sunting"),
     "editReview": MessageLookupByLibrary.simpleMessage("Sunting ulasan anda"),
     "email": MessageLookupByLibrary.simpleMessage("E-mel"),
     "emailAlreadyInUse": MessageLookupByLibrary.simpleMessage(
       "E-mel ini sudah digunakan",
+    ),
+    "emailOptional": MessageLookupByLibrary.simpleMessage("E-mel (pilihan)"),
+    "emptyCartCheckout": MessageLookupByLibrary.simpleMessage(
+      "Troli anda kosong",
     ),
     "enterCodeSentTo": MessageLookupByLibrary.simpleMessage(
       "Masukkan kod yang kami hantar ke e-mel berikut Maxxx@email.com",
@@ -192,8 +219,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "infoNotAvailable": MessageLookupByLibrary.simpleMessage(
       "Maaf... maklumat ini tidak tersedia buat masa ini",
     ),
+    "invalidCardNumber": MessageLookupByLibrary.simpleMessage(
+      "Masukkan nombor kad yang sah",
+    ),
+    "invalidCvv": MessageLookupByLibrary.simpleMessage("Masukkan CVV yang sah"),
     "invalidEmail": MessageLookupByLibrary.simpleMessage(
       "Format e-mel tidak sah",
+    ),
+    "invalidExpiry": MessageLookupByLibrary.simpleMessage(
+      "Masukkan tarikh yang sah (MM/YY)",
+    ),
+    "invalidPhone": MessageLookupByLibrary.simpleMessage(
+      "Masukkan nombor telefon yang sah",
     ),
     "itemsCount": m2,
     "language": MessageLookupByLibrary.simpleMessage("Bahasa"),
@@ -266,6 +303,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderNumber": m4,
     "orderPlaced": MessageLookupByLibrary.simpleMessage("Pesanan dibuat"),
     "orderShipped": MessageLookupByLibrary.simpleMessage("Pesanan dihantar"),
+    "orderSuccess": MessageLookupByLibrary.simpleMessage(
+      "Pesanan berjaya dibuat!",
+    ),
+    "orderSummary": MessageLookupByLibrary.simpleMessage("Ringkasan pesanan"),
+    "orderTracking": MessageLookupByLibrary.simpleMessage("Jejak pesanan"),
     "orderedOn": m5,
     "organic": MessageLookupByLibrary.simpleMessage("Organik"),
     "ourProducts": MessageLookupByLibrary.simpleMessage("Produk kami"),
@@ -276,6 +318,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordsDoNotMatch": MessageLookupByLibrary.simpleMessage(
       "Kata laluan baharu dan pengesahannya tidak sepadan",
     ),
+    "payOnline": MessageLookupByLibrary.simpleMessage(
+      "Bayar sekarang secara dalam talian",
+    ),
+    "payOnlineSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Pilih kaedah pembayaran pada langkah seterusnya",
+    ),
     "payTotal": m6,
     "payment": MessageLookupByLibrary.simpleMessage("Pembayaran"),
     "paymentMethod": MessageLookupByLibrary.simpleMessage("Kaedah pembayaran"),
@@ -285,11 +333,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "personalInformation": MessageLookupByLibrary.simpleMessage(
       "Maklumat peribadi",
     ),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("Nombor telefon"),
     "photoRemoved": MessageLookupByLibrary.simpleMessage("Foto profil dibuang"),
     "photoUpdated": MessageLookupByLibrary.simpleMessage(
       "Foto profil dikemas kini",
     ),
     "piecesCount": m7,
+    "pleaseConfirmOrder": MessageLookupByLibrary.simpleMessage(
+      "Sila sahkan pesanan anda",
+    ),
     "pleaseWriteComment": MessageLookupByLibrary.simpleMessage(
       "Sila tulis komen anda",
     ),
@@ -308,6 +360,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingValue": m9,
     "readLess": MessageLookupByLibrary.simpleMessage("Kurangkan"),
     "readMore": MessageLookupByLibrary.simpleMessage("Baca lagi"),
+    "recentSearches": MessageLookupByLibrary.simpleMessage("Carian terkini"),
     "recommended": MessageLookupByLibrary.simpleMessage("Disyorkan"),
     "recommendedForYou": MessageLookupByLibrary.simpleMessage(
       "Disyorkan untuk anda",
@@ -340,11 +393,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "sampleOrdersNote": MessageLookupByLibrary.simpleMessage(
       "Pesanan contoh untuk ujian (hanya dalam mod nyahpepijat)",
     ),
+    "saveAddress": MessageLookupByLibrary.simpleMessage("Simpan alamat"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Simpan perubahan"),
     "savedCards": MessageLookupByLibrary.simpleMessage("Kad disimpan"),
     "search": MessageLookupByLibrary.simpleMessage("Carian"),
     "searchAndShop": MessageLookupByLibrary.simpleMessage("Cari dan beli"),
-    "searchHint": MessageLookupByLibrary.simpleMessage("Cari..."),
+    "searchEmptyHint": MessageLookupByLibrary.simpleMessage(
+      "Cari jubah, abaya, minyak wangi dan banyak lagi",
+    ),
+    "searchHint": MessageLookupByLibrary.simpleMessage(
+      "Cari produk, jenama atau kategori",
+    ),
     "seeAllReviews": MessageLookupByLibrary.simpleMessage("Lihat semua"),
     "settings": MessageLookupByLibrary.simpleMessage("Tetapan"),
     "shipping": MessageLookupByLibrary.simpleMessage("Penghantaran"),
@@ -369,6 +428,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sortBy": MessageLookupByLibrary.simpleMessage("Susun mengikut:"),
     "startNow": MessageLookupByLibrary.simpleMessage("Mula sekarang"),
     "submitReview": MessageLookupByLibrary.simpleMessage("Hantar ulasan"),
+    "subtotal": MessageLookupByLibrary.simpleMessage("Jumlah kecil"),
     "summary": MessageLookupByLibrary.simpleMessage("Ringkasan"),
     "takePhoto": MessageLookupByLibrary.simpleMessage("Ambil foto"),
     "tapToRate": MessageLookupByLibrary.simpleMessage(

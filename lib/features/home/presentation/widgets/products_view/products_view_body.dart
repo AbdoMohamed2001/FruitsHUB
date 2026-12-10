@@ -5,6 +5,7 @@ import '../../../../../core/repos/products_repos/product_repo.dart';
 import '../../../../../core/services/get_it_services_locator.dart';
 import '../../../../../core/utils/constants.dart';
 import '../../../../../core/utils/widgets/scroll_to_top_button.dart';
+import '../../cubits/categories_cubit/categories_cubit.dart';
 import '../../cubits/discover_cubit/discover_cubit.dart';
 import 'discover_header.dart';
 import 'discover_sections_sliver.dart';
@@ -19,8 +20,9 @@ class ProductsViewBody extends StatefulWidget {
 }
 
 class _ProductsViewBodyState extends State<ProductsViewBody> {
-  late final DiscoverCubit _cubit = DiscoverCubit(getIt.get<ProductRepo>())
-    ..load();
+  late final DiscoverCubit _cubit =
+      DiscoverCubit(getIt.get<ProductRepo>(), getIt.get<CategoriesCubit>())
+        ..load();
   final _scrollController = ScrollController();
 
   @override

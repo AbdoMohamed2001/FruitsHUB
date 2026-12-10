@@ -435,6 +435,261 @@ class S {
     return Intl.message('Discover', name: 'discover', desc: '', args: []);
   }
 
+  /// `Recent searches`
+  String get recentSearches {
+    return Intl.message(
+      'Recent searches',
+      name: 'recentSearches',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear all`
+  String get clearAll {
+    return Intl.message('Clear all', name: 'clearAll', desc: '', args: []);
+  }
+
+  /// `Find jubah, abaya, perfumes and more`
+  String get searchEmptyHint {
+    return Intl.message(
+      'Find jubah, abaya, perfumes and more',
+      name: 'searchEmptyHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay now online`
+  String get payOnline {
+    return Intl.message(
+      'Pay now online',
+      name: 'payOnline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay when your order arrives`
+  String get codSubtitle {
+    return Intl.message(
+      'Pay when your order arrives',
+      name: 'codSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose your payment method in the next step`
+  String get payOnlineSubtitle {
+    return Intl.message(
+      'Choose your payment method in the next step',
+      name: 'payOnlineSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email (optional)`
+  String get emailOptional {
+    return Intl.message(
+      'Email (optional)',
+      name: 'emailOptional',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `City`
+  String get city {
+    return Intl.message('City', name: 'city', desc: '', args: []);
+  }
+
+  /// `Phone number`
+  String get phoneNumber {
+    return Intl.message(
+      'Phone number',
+      name: 'phoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid phone number`
+  String get invalidPhone {
+    return Intl.message(
+      'Enter a valid phone number',
+      name: 'invalidPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Floor, apartment no...`
+  String get addressDetails {
+    return Intl.message(
+      'Floor, apartment no...',
+      name: 'addressDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save address`
+  String get saveAddress {
+    return Intl.message(
+      'Save address',
+      name: 'saveAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a payment method:`
+  String get choosePaymentMethod {
+    return Intl.message(
+      'Choose a payment method:',
+      name: 'choosePaymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick the payment method that suits you`
+  String get choosePaymentHint {
+    return Intl.message(
+      'Pick the payment method that suits you',
+      name: 'choosePaymentHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CVV`
+  String get cvv {
+    return Intl.message('CVV', name: 'cvv', desc: '', args: []);
+  }
+
+  /// `Enter a valid card number`
+  String get invalidCardNumber {
+    return Intl.message(
+      'Enter a valid card number',
+      name: 'invalidCardNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid date (MM/YY)`
+  String get invalidExpiry {
+    return Intl.message(
+      'Enter a valid date (MM/YY)',
+      name: 'invalidExpiry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid CVV`
+  String get invalidCvv {
+    return Intl.message(
+      'Enter a valid CVV',
+      name: 'invalidCvv',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Coming soon. Please choose a card or cash on delivery.`
+  String get comingSoon {
+    return Intl.message(
+      'Coming soon. Please choose a card or cash on delivery.',
+      name: 'comingSoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm & continue`
+  String get confirmAndContinue {
+    return Intl.message(
+      'Confirm & continue',
+      name: 'confirmAndContinue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order summary`
+  String get orderSummary {
+    return Intl.message(
+      'Order summary',
+      name: 'orderSummary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subtotal`
+  String get subtotal {
+    return Intl.message('Subtotal', name: 'subtotal', desc: '', args: []);
+  }
+
+  /// `Please confirm your order`
+  String get pleaseConfirmOrder {
+    return Intl.message(
+      'Please confirm your order',
+      name: 'pleaseConfirmOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit`
+  String get edit {
+    return Intl.message('Edit', name: 'edit', desc: '', args: []);
+  }
+
+  /// `Confirm order`
+  String get confirmOrder {
+    return Intl.message(
+      'Confirm order',
+      name: 'confirmOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order placed successfully!`
+  String get orderSuccess {
+    return Intl.message(
+      'Order placed successfully!',
+      name: 'orderSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order tracking`
+  String get orderTracking {
+    return Intl.message(
+      'Order tracking',
+      name: 'orderTracking',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your cart is empty`
+  String get emptyCartCheckout {
+    return Intl.message(
+      'Your cart is empty',
+      name: 'emptyCartCheckout',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Write a review`
   String get writeReview {
     return Intl.message(
@@ -810,10 +1065,10 @@ class S {
     return Intl.message('More', name: 'more', desc: '', args: []);
   }
 
-  /// `Search for...`
+  /// `Search for a product, brand or category`
   String get searchHint {
     return Intl.message(
-      'Search for...',
+      'Search for a product, brand or category',
       name: 'searchHint',
       desc: '',
       args: [],

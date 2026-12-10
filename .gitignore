@@ -33,6 +33,13 @@ migrate_working_dir/
 .pub/
 /build/
 
+# Product images downloaded by tool/download_product_images.dart
+/product_images/
+
+# Firebase CLI logs
+firebase-debug.log
+firestore-debug.log
+
 # Symbolication related
 app.*.symbols
 

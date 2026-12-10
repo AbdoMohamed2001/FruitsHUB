@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Firebase Storage rules for the Mawlana app.
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Product images: anyone can view them in the app. Nobody can change
+    // them from the app; manage them in the Firebase console.
+    match /products/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Everything else stays closed.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

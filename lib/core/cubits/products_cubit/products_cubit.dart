@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fruits_app/core/entities/product_entity.dart';
 import 'package:fruits_app/core/repos/products_repos/product_repo.dart';
 import 'package:meta/meta.dart';
@@ -18,8 +19,40 @@ class ProductsCubit extends Cubit<ProductsState> {
   List<ProductEntity> bestSellingProducts = [];
   List<ProductEntity> featuredProducts = [];
 
-  loadCachedFavourites() {
-    cachedFavouriteProducts = Prefs.getStringList(kFavProductIds) ?? [];
+  // ── Favourites ──────────────────────────────────────────────────
+  // Firestore (`users/{uid}/favouriteProducts`) is the source of truth.
+  // A per-user copy of the ids in Prefs makes hearts show instantly with no
+  // reads; it's rebuilt from Firestore once per login (syncFavourites).
+
+  /// Prefs key for the signed-in user's favourite ids.
+  String get _favKey =>
+      '${kFavProductIds}_${FirebaseAuth.instance.currentUser?.uid ?? 'guest'}';
+
+  /// Shows the saved hearts for the signed-in user immediately.
+  void loadCachedFavourites() {
+    var ids = Prefs.getStringList(_favKey);
+    // Move the old list (one key shared by every account) to this user once.
+    final legacy = Prefs.getStringList(kFavProductIds);
+    if (ids == null && legacy != null && legacy.isNotEmpty) {
+      ids = legacy;
+      Prefs.setStringList(_favKey, legacy);
+      Prefs.setStringList(kFavProductIds, const []);
+    }
+    cachedFavouriteProducts = ids ?? [];
+    emit(ProductsFavouriteListUpdated(List.of(cachedFavouriteProducts)));
+  }
+
+  /// Rebuilds the local hearts from Firestore (after login, reinstall or a
+  /// new phone). One small read; keeps the local copy if offline.
+  Future<void> syncFavourites() async {
+    final result = await productRepo.getUserFavouriteIds();
+    result.fold((_) {}, (ids) => _saveFavourites(ids));
+  }
+
+  void _saveFavourites(List<String> ids) {
+    cachedFavouriteProducts = ids;
+    Prefs.setStringList(_favKey, ids);
+    if (!isClosed) emit(ProductsFavouriteListUpdated(List.of(ids)));
   }
 
 //GET
@@ -60,66 +93,41 @@ class ProductsCubit extends Cubit<ProductsState> {
 
   //ADD
 
-  addProductToFavourite({
+  /// Heart turns on immediately; Firestore is written in the background and
+  /// the heart turns back off if that fails.
+  Future<void> addProductToFavourite({
     required FavouriteProductModel favProductModel,
   }) async {
-    emit(ProductFavouriteLoading());
-    // 1 - Add to Firebase
-    var result = await productRepo.addProductToFavourite(
+    final id = favProductModel.docId;
+    final before = List.of(cachedFavouriteProducts);
+    if (!before.contains(id)) _saveFavourites([...before, id]);
+
+    final result = await productRepo.addProductToFavourite(
         favProductModel: favProductModel);
-    // 2 - Cache The product in product List
-    cacheFavouriteProduct(favProductModel.docId);
     result.fold(
       (failure) {
+        _saveFavourites(before);
         emit(ProductFavouriteFailure(failure.message));
       },
-      (success) {
-        emit(ProductFavouriteSuccess());
-      },
+      (_) => emit(ProductFavouriteSuccess()),
     );
   }
 
-  Future<void> cacheFavouriteProduct(String productId) async {
-    try {
-      final List<String> favourites = Prefs.getStringList(kFavProductIds) ?? [];
-      if (!favourites.contains(productId)) {
-        favourites.add(productId);
-        Prefs.setStringList(kFavProductIds, favourites);
-        cachedFavouriteProducts = favourites;
-      }
-    } catch (e) {
-      throw Exception('Failed to cache favourite product: $e');
-    }
-  }
-
 //REMOVE
-  void removeProductFromFavourite({
-    required String productId,
-  }) async {
-    emit(ProductFavouriteLoading());
+  /// Heart turns off immediately; restored if the Firestore delete fails.
+  Future<void> removeProductFromFavourite({required String productId}) async {
+    final before = List.of(cachedFavouriteProducts);
+    _saveFavourites(before.where((id) => id != productId).toList());
+
     final result =
         await productRepo.removeProductFromFavourite(productId: productId);
-    removeCachedFavouriteProduct(productId);
-    loadCachedFavourites();
-    result.fold((failure) {
-      emit(ProductFavouriteFailure(failure.message));
-    }, (success) {
-      emit(ProductsFavouriteListUpdated(cachedFavouriteProducts));
-      emit(ProductFavouriteSuccess());
-    });
-  }
-
-  Future<void> removeCachedFavouriteProduct(String productId) async {
-    try {
-      final List<String> favourites = Prefs.getStringList(kFavProductIds) ?? [];
-      if (favourites.contains(productId)) {
-        favourites.remove(productId);
-        await Prefs.setStringList(kFavProductIds, favourites);
-        cachedFavouriteProducts = favourites;
-      }
-    } catch (e) {
-      throw Exception('Failed to cache favourite product: $e');
-    }
+    result.fold(
+      (failure) {
+        _saveFavourites(before);
+        emit(ProductFavouriteFailure(failure.message));
+      },
+      (_) => emit(ProductFavouriteSuccess()),
+    );
   }
 
 //UPDATE

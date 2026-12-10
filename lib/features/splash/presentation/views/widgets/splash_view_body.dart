@@ -10,6 +10,7 @@ import '../../../../../core/repos/products_repos/product_repo.dart';
 import '../../../../../core/services/get_it_services_locator.dart';
 import '../../../../../core/services/shared_prefs_services.dart';
 import '../../../../../core/utils/constants.dart';
+import '../../../../home/presentation/cubits/categories_cubit/categories_cubit.dart';
 
 /// Startup screen. The native launch screen (same logo, same size and
 /// position) stays on top while this prepares the first screen:
@@ -57,7 +58,10 @@ class _SplashViewBodyState extends State<SplashViewBody> {
   Future<void> _prepareHome() async {
     final repo = getIt<ProductRepo>();
     try {
-      await repo.prefetchHome().timeout(_dataTimeout);
+      await Future.wait([
+        repo.prefetchHome(),
+        getIt<CategoriesCubit>().load(),
+      ]).timeout(_dataTimeout);
     } catch (_) {
       return; // Slow/no network: home will show its loading state.
     }

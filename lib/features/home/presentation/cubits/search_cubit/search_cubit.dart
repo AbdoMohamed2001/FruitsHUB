@@ -5,7 +5,8 @@ import 'package:meta/meta.dart';
 
 import '../../../../../core/entities/product_entity.dart';
 import '../../../../../core/repos/products_repos/product_repo.dart';
-import '../../../domain/entities/category_entity.dart';
+import '../../../../../core/services/get_it_services_locator.dart';
+import '../categories_cubit/categories_cubit.dart';
 
 part 'search_state.dart';
 
@@ -72,14 +73,14 @@ class SearchCubit extends Cubit<SearchState> {
       product.localizedName.ar,
       product.localizedName.my,
       product.category,
-      // Category name in the current app language.
+      // Category name in every language, so "عطور" or "perfume" both work.
       ...?_categoryLabels(product.category),
     ].join(' '));
   }
 
   List<String>? _categoryLabels(String id) {
-    final label = CategoryEntity.byId(id)?.label;
-    return label == null ? null : [label];
+    final name = getIt<CategoriesCubit>().byId(id)?.name;
+    return name == null ? null : [name.en, name.ar, name.my];
   }
 
   /// Lower-cases, trims, collapses spaces and unifies common Arabic letter

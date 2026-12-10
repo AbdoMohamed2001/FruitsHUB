@@ -1,38 +1,38 @@
+import 'package:equatable/equatable.dart';
+
+import '../../../../core/entities/localized_text.dart';
 import '../../../../generated/l10n.dart';
 
-/// A product category. [id] is the exact value of the `category` field in
-/// the Firestore `products` collection; `null` means "All".
-class CategoryEntity {
+/// A product category, loaded from the Firestore `categories` collection.
+/// [id] is the doc id and the exact value of products' `category` field;
+/// `null` means "All".
+class CategoryEntity extends Equatable {
   final String? id;
-  final String Function() _label;
+  final LocalizedText name;
 
-  const CategoryEntity._(this.id, this._label);
+  /// Position in the chips row (smaller first).
+  final int order;
 
-  /// Name in the current app language.
-  String get label => _label();
+  /// Optional image/icon URL for the category.
+  final String? image;
+
+  const CategoryEntity({
+    required this.id,
+    required this.name,
+    this.order = 0,
+    this.image,
+  });
+
+  /// The "All" chip (not stored in Firestore).
+  static const all = CategoryEntity(id: null, name: LocalizedText());
 
   bool get isAll => id == null;
 
-  static final all = CategoryEntity._(null, () => S.current.categoryAll);
+  /// Name in the current app language.
+  String get label => isAll ? S.current.categoryAll : name.resolve();
 
-  /// The category whose Firestore value is [id], or null if unknown.
-  static CategoryEntity? byId(String id) {
-    for (final category in values) {
-      if (category.id == id) return category;
-    }
-    return null;
-  }
-
-  /// Every category used by the app's products, in display order.
-  static final List<CategoryEntity> values = [
-    all,
-    CategoryEntity._('jubah', () => S.current.categoryJubah),
-    CategoryEntity._('abaya', () => S.current.categoryAbaya),
-    CategoryEntity._('kurta', () => S.current.categoryKurta),
-    CategoryEntity._('kopiah-songkok', () => S.current.categoryKopiahSongkok),
-    CategoryEntity._('perfume', () => S.current.categoryPerfume),
-    CategoryEntity._('sejadah', () => S.current.categorySejadah),
-    CategoryEntity._('haji-umrah', () => S.current.categoryHajiUmrah),
-    CategoryEntity._('accessories', () => S.current.categoryAccessories),
-  ];
+  // Compared by id so a category from the fallback list equals the same
+  // category loaded from Firestore (keeps the selected chip selected).
+  @override
+  List<Object?> get props => [id];
 }

@@ -31,6 +31,14 @@ class OrdersRepoImpl implements OrdersRepo {
   }
 
   @override
+  Stream<OrderEntity?> watchOrder(String orderId) {
+    return _ordersRef.doc(orderId).snapshots().map((doc) {
+      final data = doc.data();
+      return data == null ? null : OrderModel.fromJson(data).toEntity();
+    });
+  }
+
+  @override
   Future<Either<Failure, void>> addOrder(OrderEntity order) async {
     try {
       await _ordersRef

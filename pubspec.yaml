@@ -64,6 +64,7 @@ dependencies:
   flutter_native_splash: ^2.4.6
   image_picker: ^1.2.1
   path_provider: ^2.1.5
+  firebase_storage: ^12.4.10
 
 dev_dependencies:
   flutter_test:
@@ -92,9 +93,6 @@ flutter:
     - assets/images/
     - assets/images/icons/outlined/
     - assets/images/icons/bold/
-    # TODO: temporary — remove after products have been seeded to Firestore.
-    - assets/seed/products.json
-    - assets/seed/shopee_top_sales.json
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

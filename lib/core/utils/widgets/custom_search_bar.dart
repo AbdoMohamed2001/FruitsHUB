@@ -12,10 +12,18 @@ class CustomSearchBar extends StatefulWidget {
   const CustomSearchBar({
     super.key,
     this.onChanged,
+    this.onSubmitted,
+    this.controller,
     this.enabled = true,
     this.autofocus = true,
   });
   final void Function(String?)? onChanged;
+
+  /// Called when the keyboard's search key is pressed (after searching).
+  final ValueChanged<String>? onSubmitted;
+
+  /// Optional, so the screen can fill the box (e.g. from recent searches).
+  final TextEditingController? controller;
   final bool enabled;
   final bool autofocus;
 
@@ -24,18 +32,30 @@ class CustomSearchBar extends StatefulWidget {
 }
 
 class _CustomSearchBarState extends State<CustomSearchBar> {
-  final _controller = TextEditingController();
+  late final TextEditingController _controller =
+      widget.controller ?? TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // Show/hide the clear button when the text is set from outside.
+    _controller.addListener(_refresh);
+  }
+
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _controller.removeListener(_refresh);
+    if (widget.controller == null) _controller.dispose();
     super.dispose();
   }
 
   void _onChanged(String value) {
     widget.onChanged?.call(value);
     context.read<SearchCubit>().searchFruits(value);
-    setState(() {}); // show/hide the clear button
   }
 
   void _clear() {
@@ -57,7 +77,10 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
       textInputAction: TextInputAction.search,
       onChanged: _onChanged,
       // Search immediately when the keyboard's search key is pressed.
-      onSubmitted: (value) => context.read<SearchCubit>().search(value),
+      onSubmitted: (value) {
+        context.read<SearchCubit>().search(value);
+        widget.onSubmitted?.call(value);
+      },
       style: TextStyles.textStyle13SemiBold.copyWith(color: colors.onSurface),
       decoration: InputDecoration(
         hintText: S.of(context).searchHint,

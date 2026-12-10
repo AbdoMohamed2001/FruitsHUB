@@ -270,6 +270,24 @@ class ProductRepoImpl implements ProductRepo {
   }
 
   @override
+  Future<Either<Failure, List<String>>> getUserFavouriteIds() async {
+    try {
+      final data = await databaseServices.getData(
+        path: BackEndEndPoints.userCollection,
+        subPath: BackEndEndPoints.userFavouriteCollection,
+        subRecordId: getCachedUserData().id,
+      ) as List<Map<String, dynamic>>;
+      return right(data
+          .map((e) => e['docId']?.toString() ?? '')
+          .where((id) => id.isNotEmpty)
+          .toList());
+    } catch (e) {
+      log('there is error in getUserFavouriteIds in products repo impl $e');
+      return left(ServerFailure(message: S.current.somethingWentWrong));
+    }
+  }
+
+  @override
   Future<Either<Failure, void>> addProductToFavourite({
     required FavouriteProductModel favProductModel,
   }) async {

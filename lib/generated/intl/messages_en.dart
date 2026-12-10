@@ -63,6 +63,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Product added to favourites",
     ),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
+    "addressDetails": MessageLookupByLibrary.simpleMessage(
+      "Floor, apartment no...",
+    ),
     "alphabetical": MessageLookupByLibrary.simpleMessage("Alphabetical"),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Already have an account?",
@@ -107,13 +110,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "Choose from gallery",
     ),
+    "choosePaymentHint": MessageLookupByLibrary.simpleMessage(
+      "Pick the payment method that suits you",
+    ),
+    "choosePaymentMethod": MessageLookupByLibrary.simpleMessage(
+      "Choose a payment method:",
+    ),
     "chooseRatingFirst": MessageLookupByLibrary.simpleMessage(
       "Please choose a rating",
     ),
+    "city": MessageLookupByLibrary.simpleMessage("City"),
+    "clearAll": MessageLookupByLibrary.simpleMessage("Clear all"),
+    "codSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Pay when your order arrives",
+    ),
     "color": MessageLookupByLibrary.simpleMessage("Colour"),
+    "comingSoon": MessageLookupByLibrary.simpleMessage(
+      "Coming soon. Please choose a card or cash on delivery.",
+    ),
+    "confirmAndContinue": MessageLookupByLibrary.simpleMessage(
+      "Confirm & continue",
+    ),
     "confirmNewPassword": MessageLookupByLibrary.simpleMessage(
       "Confirm new password",
     ),
+    "confirmOrder": MessageLookupByLibrary.simpleMessage("Confirm order"),
     "confirmPassword": MessageLookupByLibrary.simpleMessage("Confirm password"),
     "createAccount": MessageLookupByLibrary.simpleMessage("Create an account"),
     "createNewAccount": MessageLookupByLibrary.simpleMessage(
@@ -130,6 +151,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "currentPasswordIncorrect": MessageLookupByLibrary.simpleMessage(
       "The current password is incorrect",
     ),
+    "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Dark mode"),
     "date": MessageLookupByLibrary.simpleMessage("Date: "),
     "defaultLabel": MessageLookupByLibrary.simpleMessage("Default"),
@@ -140,10 +162,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "eWallet": MessageLookupByLibrary.simpleMessage("E-wallet"),
     "earlier": MessageLookupByLibrary.simpleMessage("Earlier"),
+    "edit": MessageLookupByLibrary.simpleMessage("Edit"),
     "editReview": MessageLookupByLibrary.simpleMessage("Edit your review"),
     "email": MessageLookupByLibrary.simpleMessage("Email"),
     "emailAlreadyInUse": MessageLookupByLibrary.simpleMessage(
       "This email is already in use",
+    ),
+    "emailOptional": MessageLookupByLibrary.simpleMessage("Email (optional)"),
+    "emptyCartCheckout": MessageLookupByLibrary.simpleMessage(
+      "Your cart is empty",
     ),
     "enterCodeSentTo": MessageLookupByLibrary.simpleMessage(
       "Enter the code we sent to the following email Maxxx@email.com",
@@ -186,8 +213,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "infoNotAvailable": MessageLookupByLibrary.simpleMessage(
       "Sorry... this information isn\'t available right now",
     ),
+    "invalidCardNumber": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid card number",
+    ),
+    "invalidCvv": MessageLookupByLibrary.simpleMessage("Enter a valid CVV"),
     "invalidEmail": MessageLookupByLibrary.simpleMessage(
       "Invalid email format",
+    ),
+    "invalidExpiry": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid date (MM/YY)",
+    ),
+    "invalidPhone": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid phone number",
     ),
     "itemsCount": m2,
     "language": MessageLookupByLibrary.simpleMessage("Language"),
@@ -258,6 +295,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderNumber": m4,
     "orderPlaced": MessageLookupByLibrary.simpleMessage("Order placed"),
     "orderShipped": MessageLookupByLibrary.simpleMessage("Order shipped"),
+    "orderSuccess": MessageLookupByLibrary.simpleMessage(
+      "Order placed successfully!",
+    ),
+    "orderSummary": MessageLookupByLibrary.simpleMessage("Order summary"),
+    "orderTracking": MessageLookupByLibrary.simpleMessage("Order tracking"),
     "orderedOn": m5,
     "organic": MessageLookupByLibrary.simpleMessage("Organic"),
     "ourProducts": MessageLookupByLibrary.simpleMessage("Our products"),
@@ -265,6 +307,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordsDoNotMatch": MessageLookupByLibrary.simpleMessage(
       "The new password and its confirmation don\'t match",
+    ),
+    "payOnline": MessageLookupByLibrary.simpleMessage("Pay now online"),
+    "payOnlineSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Choose your payment method in the next step",
     ),
     "payTotal": m6,
     "payment": MessageLookupByLibrary.simpleMessage("Payment"),
@@ -275,6 +321,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "personalInformation": MessageLookupByLibrary.simpleMessage(
       "Personal information",
     ),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone number"),
     "photoRemoved": MessageLookupByLibrary.simpleMessage(
       "Profile photo removed",
     ),
@@ -282,6 +329,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Profile photo updated",
     ),
     "piecesCount": m7,
+    "pleaseConfirmOrder": MessageLookupByLibrary.simpleMessage(
+      "Please confirm your order",
+    ),
     "pleaseWriteComment": MessageLookupByLibrary.simpleMessage(
       "Please write your comment",
     ),
@@ -300,6 +350,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingValue": m9,
     "readLess": MessageLookupByLibrary.simpleMessage("Show less"),
     "readMore": MessageLookupByLibrary.simpleMessage("Read more"),
+    "recentSearches": MessageLookupByLibrary.simpleMessage("Recent searches"),
     "recommended": MessageLookupByLibrary.simpleMessage("Recommended"),
     "recommendedForYou": MessageLookupByLibrary.simpleMessage(
       "Recommended for you",
@@ -332,11 +383,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "sampleOrdersNote": MessageLookupByLibrary.simpleMessage(
       "Sample orders for testing (shown only in debug mode)",
     ),
+    "saveAddress": MessageLookupByLibrary.simpleMessage("Save address"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Save changes"),
     "savedCards": MessageLookupByLibrary.simpleMessage("Saved cards"),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "searchAndShop": MessageLookupByLibrary.simpleMessage("Search and shop"),
-    "searchHint": MessageLookupByLibrary.simpleMessage("Search for..."),
+    "searchEmptyHint": MessageLookupByLibrary.simpleMessage(
+      "Find jubah, abaya, perfumes and more",
+    ),
+    "searchHint": MessageLookupByLibrary.simpleMessage(
+      "Search for a product, brand or category",
+    ),
     "seeAllReviews": MessageLookupByLibrary.simpleMessage("See all"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "shipping": MessageLookupByLibrary.simpleMessage("Shipping"),
@@ -359,6 +416,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sortBy": MessageLookupByLibrary.simpleMessage("Sort by:"),
     "startNow": MessageLookupByLibrary.simpleMessage("Start now"),
     "submitReview": MessageLookupByLibrary.simpleMessage("Submit review"),
+    "subtotal": MessageLookupByLibrary.simpleMessage("Subtotal"),
     "summary": MessageLookupByLibrary.simpleMessage("Summary"),
     "takePhoto": MessageLookupByLibrary.simpleMessage("Take a photo"),
     "tapToRate": MessageLookupByLibrary.simpleMessage("Tap a star to rate"),

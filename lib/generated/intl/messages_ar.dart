@@ -63,6 +63,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم اضافة المنتج إلي المفضلة",
     ),
     "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+    "addressDetails": MessageLookupByLibrary.simpleMessage(
+      "رقم الطابق، رقم الشقة...",
+    ),
     "alphabetical": MessageLookupByLibrary.simpleMessage("الأبجديه"),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "تمتلك حساب بالفعل؟",
@@ -107,13 +110,29 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "اختيار من المعرض",
     ),
+    "choosePaymentHint": MessageLookupByLibrary.simpleMessage(
+      "من فضلك اختر طريقة الدفع المناسبة لك",
+    ),
+    "choosePaymentMethod": MessageLookupByLibrary.simpleMessage(
+      "اختر طريقة الدفع المناسبة:",
+    ),
     "chooseRatingFirst": MessageLookupByLibrary.simpleMessage(
       "من فضلك اختر التقييم",
     ),
+    "city": MessageLookupByLibrary.simpleMessage("المدينة"),
+    "clearAll": MessageLookupByLibrary.simpleMessage("مسح الكل"),
+    "codSubtitle": MessageLookupByLibrary.simpleMessage("ادفع عند استلام طلبك"),
     "color": MessageLookupByLibrary.simpleMessage("اللون"),
+    "comingSoon": MessageLookupByLibrary.simpleMessage(
+      "قريباً. يرجى اختيار بطاقة أو الدفع عند الاستلام.",
+    ),
+    "confirmAndContinue": MessageLookupByLibrary.simpleMessage(
+      "تأكيد واستمرار",
+    ),
     "confirmNewPassword": MessageLookupByLibrary.simpleMessage(
       "تأكيد كلمة المرور الجديده",
     ),
+    "confirmOrder": MessageLookupByLibrary.simpleMessage("تأكيد الطلب"),
     "confirmPassword": MessageLookupByLibrary.simpleMessage(
       "قم بتأكيد كلمة المرور",
     ),
@@ -132,6 +151,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "currentPasswordIncorrect": MessageLookupByLibrary.simpleMessage(
       "كلمة المرور الحاليه غير صحيحه",
     ),
+    "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
     "darkMode": MessageLookupByLibrary.simpleMessage("الوضع الداكن"),
     "date": MessageLookupByLibrary.simpleMessage("التاريخ : "),
     "defaultLabel": MessageLookupByLibrary.simpleMessage("افتراضي"),
@@ -142,10 +162,17 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "eWallet": MessageLookupByLibrary.simpleMessage("المحفظة الإلكترونية"),
     "earlier": MessageLookupByLibrary.simpleMessage("في وقت سابق"),
+    "edit": MessageLookupByLibrary.simpleMessage("تعديل"),
     "editReview": MessageLookupByLibrary.simpleMessage("تعديل تقييمك"),
     "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
     "emailAlreadyInUse": MessageLookupByLibrary.simpleMessage(
       "هذا البريد الإلكتروني مستخدم من قبل",
+    ),
+    "emailOptional": MessageLookupByLibrary.simpleMessage(
+      "البريد الإلكتروني (اختياري)",
+    ),
+    "emptyCartCheckout": MessageLookupByLibrary.simpleMessage(
+      "سلة التسوق فارغة",
     ),
     "enterCodeSentTo": MessageLookupByLibrary.simpleMessage(
       "أدخل الرمز الذي أرسلناه إلى عنوان بريد التالي Maxxx@email.com",
@@ -186,9 +213,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "infoNotAvailable": MessageLookupByLibrary.simpleMessage(
       "عفوًا... هذه المعلومات غير متوفرة للحظة",
     ),
+    "invalidCardNumber": MessageLookupByLibrary.simpleMessage(
+      "أدخل رقم بطاقة صحيح",
+    ),
+    "invalidCvv": MessageLookupByLibrary.simpleMessage("أدخل CVV صحيح"),
     "invalidEmail": MessageLookupByLibrary.simpleMessage(
       "صيغة البريد الإلكتروني غير صحيحة",
     ),
+    "invalidExpiry": MessageLookupByLibrary.simpleMessage(
+      "أدخل تاريخاً صحيحاً (MM/YY)",
+    ),
+    "invalidPhone": MessageLookupByLibrary.simpleMessage("أدخل رقم هاتف صحيح"),
     "itemsCount": m2,
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "lastModified": MessageLookupByLibrary.simpleMessage("اخر تعديل"),
@@ -256,6 +291,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderNumber": m4,
     "orderPlaced": MessageLookupByLibrary.simpleMessage("تم الطلب"),
     "orderShipped": MessageLookupByLibrary.simpleMessage("تم شحن الطلب"),
+    "orderSuccess": MessageLookupByLibrary.simpleMessage("تم الطلب بنجاح!"),
+    "orderSummary": MessageLookupByLibrary.simpleMessage("ملخص الطلب"),
+    "orderTracking": MessageLookupByLibrary.simpleMessage("تتبع الطلب"),
     "orderedOn": m5,
     "organic": MessageLookupByLibrary.simpleMessage("اورجانيك"),
     "ourProducts": MessageLookupByLibrary.simpleMessage("منتجاتنا"),
@@ -263,6 +301,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordsDoNotMatch": MessageLookupByLibrary.simpleMessage(
       "كلمة المرور الجديده وتأكيدها غير متطابقين",
+    ),
+    "payOnline": MessageLookupByLibrary.simpleMessage(
+      "اشتري الآن وادفع أونلاين",
+    ),
+    "payOnlineSubtitle": MessageLookupByLibrary.simpleMessage(
+      "يرجى تحديد طريقة الدفع في الخطوة التالية",
     ),
     "payTotal": m6,
     "payment": MessageLookupByLibrary.simpleMessage("الدفع"),
@@ -273,6 +317,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "personalInformation": MessageLookupByLibrary.simpleMessage(
       "المعلومات الشخصيه",
     ),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "photoRemoved": MessageLookupByLibrary.simpleMessage(
       "تم حذف صورة الملف الشخصي",
     ),
@@ -280,6 +325,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم تحديث صورة الملف الشخصي",
     ),
     "piecesCount": m7,
+    "pleaseConfirmOrder": MessageLookupByLibrary.simpleMessage(
+      "يرجى تأكيد طلبك",
+    ),
     "pleaseWriteComment": MessageLookupByLibrary.simpleMessage(
       "من فضلك اكتب تعليقك",
     ),
@@ -298,6 +346,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingValue": m9,
     "readLess": MessageLookupByLibrary.simpleMessage("عرض أقل"),
     "readMore": MessageLookupByLibrary.simpleMessage("اقرأ المزيد"),
+    "recentSearches": MessageLookupByLibrary.simpleMessage(
+      "عمليات البحث الأخيرة",
+    ),
     "recommended": MessageLookupByLibrary.simpleMessage("موصى بها"),
     "recommendedForYou": MessageLookupByLibrary.simpleMessage("مقترح لك"),
     "removePhoto": MessageLookupByLibrary.simpleMessage("حذف الصورة"),
@@ -328,11 +379,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "sampleOrdersNote": MessageLookupByLibrary.simpleMessage(
       "طلبات تجريبية للاختبار (تظهر فقط في وضع التطوير)",
     ),
+    "saveAddress": MessageLookupByLibrary.simpleMessage("حفظ العنوان"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
     "savedCards": MessageLookupByLibrary.simpleMessage("البطاقات المحفوظة"),
     "search": MessageLookupByLibrary.simpleMessage("البحث"),
     "searchAndShop": MessageLookupByLibrary.simpleMessage("ابحث وتسوق"),
-    "searchHint": MessageLookupByLibrary.simpleMessage("ابحث عن......."),
+    "searchEmptyHint": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن الجلابيات والعبايات والعطور والمزيد",
+    ),
+    "searchHint": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن منتج، ماركة أو قسم",
+    ),
     "seeAllReviews": MessageLookupByLibrary.simpleMessage("عرض الكل"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "shipping": MessageLookupByLibrary.simpleMessage("الشحن"),
@@ -351,6 +408,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sortBy": MessageLookupByLibrary.simpleMessage("ترتيب حسب :"),
     "startNow": MessageLookupByLibrary.simpleMessage("ابدأ الان"),
     "submitReview": MessageLookupByLibrary.simpleMessage("إرسال التقييم"),
+    "subtotal": MessageLookupByLibrary.simpleMessage("المجموع الفرعي"),
     "summary": MessageLookupByLibrary.simpleMessage("الملخص"),
     "takePhoto": MessageLookupByLibrary.simpleMessage("التقاط صورة"),
     "tapToRate": MessageLookupByLibrary.simpleMessage("اضغط على نجمة للتقييم"),

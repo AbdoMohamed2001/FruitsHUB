@@ -6,6 +6,7 @@ import 'package:fruits_app/core/utils/widgets/app_bar_with_notification.dart';
 import 'package:fruits_app/features/home/presentation/cubits/search_cubit/search_cubit.dart';
 
 import '../../../../core/repos/products_repos/product_repo.dart';
+import '../cubits/recent_searches_cubit/recent_searches_cubit.dart';
 import '../widgets/search_view/search_view_body.dart';
 
 class SearchView extends StatelessWidget {
@@ -13,8 +14,11 @@ class SearchView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => SearchCubit(getIt.get<ProductRepo>()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => SearchCubit(getIt.get<ProductRepo>())),
+        BlocProvider(create: (_) => RecentSearchesCubit()),
+      ],
       child: Scaffold(
         appBar: CustomAppBarWithNotification(
           title: S.of(context).search,

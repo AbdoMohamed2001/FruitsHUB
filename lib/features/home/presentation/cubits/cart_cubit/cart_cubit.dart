@@ -69,4 +69,10 @@ class CartCubit extends Cubit<CartState> {
   void updateUi() {
     emit(CartItemUpdated());
   }
+
+  /// Empties the cart (after an order is placed).
+  void clearCart() {
+    cartEntity.cartItems.clear();
+    emit(CartItemUpdated());
+  }
 }

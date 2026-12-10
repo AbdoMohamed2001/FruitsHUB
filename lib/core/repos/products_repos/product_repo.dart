@@ -29,6 +29,10 @@ abstract class ProductRepo {
   });
   Future<Either<Failure, List<ProductEntity>>> getUserFavouriteProducts();
 
+  /// Ids of the signed-in user's favourite products (one small read; used
+  /// to rebuild the on-device favourites after login or reinstall).
+  Future<Either<Failure, List<String>>> getUserFavouriteIds();
+
   /// One page of all products, ordered by `productId`. Pass the last
   /// product's id as [startAfterId] to get the next page.
   Future<Either<Failure, List<ProductEntity>>> getProductsPage({

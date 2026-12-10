@@ -7,6 +7,7 @@ import '../../../../core/cubits/profile_photo_cubit/profile_photo_cubit.dart';
 import '../../../../core/repos/products_repos/product_repo.dart';
 import '../../../../core/services/get_it_services_locator.dart';
 import '../../../auth/domain/repos/auth_repo.dart';
+import '../cubits/categories_cubit/categories_cubit.dart';
 import '../widgets/main_view_body.dart';
 import '../widgets/nav_bar/cutsom_botoom_nav_bar.dart';
 
@@ -32,6 +33,8 @@ class _MainViewState extends State<MainView> {
     super.initState();
     // Load the photo of the account that just signed in.
     getIt<ProfilePhotoCubit>().reload();
+    // Cached after the splash, so this is free unless the user just logged in.
+    getIt<CategoriesCubit>().load();
   }
 
   void _select(int index) {
@@ -53,7 +56,10 @@ class _MainViewState extends State<MainView> {
             ),
             BlocProvider(
               create: (context) => ProductsCubit(getIt.get<ProductRepo>())
-                ..loadCachedFavourites(),
+                // Instant hearts from the phone, then one Firestore read
+                // to pick up favourites from other devices / a reinstall.
+                ..loadCachedFavourites()
+                ..syncFavourites(),
             ),
           ],
           child: MainViewBody(currentViewIndex: currentViewIndex),
